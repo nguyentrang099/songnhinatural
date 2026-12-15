@@ -130,7 +130,9 @@
    "nhom": "Phôi / meo nấm",
    "ten": "Meo giống nấm rơm",
    "anh": [
-    "img/meo.jpg"
+    "img/meo2.jpg",
+    "img/meo.jpg",
+    "img/meo3.jpg"
    ],
    "bieu_tuong": "spawn",
    "nhan": null,
@@ -267,6 +269,10 @@
   {
    "anh": "img/closeup.jpg",
    "chu_thich": "Nấm rơm mọc trên luống rơm"
+  },
+  {
+   "anh": "img/meo2.jpg",
+   "chu_thich": "Meo giống nấm rơm trong ống nghiệm"
   },
   {
    "anh": "img/macro2.jpg",
