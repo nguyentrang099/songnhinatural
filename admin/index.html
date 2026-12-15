@@ -24,12 +24,12 @@ h1,h2,h3{line-height:1.25;margin:0 0 .5em}
 .top .btn.gold{background:var(--gold);border-color:var(--gold);color:#1b1500}
 #dirty{font-size:14px;color:#f3e2b0}
 .lay{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0;min-height:calc(100vh - 62px)}
-@media(max-width:820px){.lay{grid-template-columns:minmax(0,1fr)}.side{position:static!important;display:flex;overflow-x:auto;gap:6px;padding:10px!important;border-right:0!important;border-bottom:1px solid var(--line)}.side button{flex:none;white-space:nowrap}}
+@media(max-width:820px){.lay{grid-template-columns:minmax(0,1fr);align-content:start}.side{position:static!important;display:flex;overflow-x:auto;gap:6px;padding:10px!important;border-right:0!important;border-bottom:1px solid var(--line)}.side button{flex:none;white-space:nowrap}}
 @media(max-width:820px){.top{position:static}.top b{width:100%}.side{position:sticky!important;top:0!important;z-index:15}#saveBtn{position:fixed;right:12px;bottom:12px;z-index:30;min-height:48px;box-shadow:0 6px 18px #0004}}
 .side{background:#fff;border-right:1px solid var(--line);padding:14px;position:sticky;top:62px;align-self:start;height:max-content}
 .side button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px;border-radius:10px;font-weight:600;cursor:pointer}
 .side button[aria-current=true]{background:var(--goldsoft);box-shadow:inset 3px 0 0 var(--gold)}
-main{padding:20px clamp(12px,3vw,32px) 80px;max-width:980px}
+main{padding:20px clamp(12px,3vw,32px) 80px;max-width:1240px;min-width:0}
 .intro{color:var(--mute);margin:-4px 0 18px}
 .f{margin-bottom:14px}
 .f>label,.f>.lb{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
@@ -82,6 +82,26 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-col
 .cols{display:grid;gap:0 14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .busy{position:fixed;inset:0;background:#fff9;z-index:95;display:none;place-items:center;font-weight:700;font-size:18px}
 .busy.on{display:grid}
+.sidehd{font-size:12px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin:14px 12px 4px}.sidehd:first-child{margin-top:0}
+@media(max-width:820px){.sidehd{margin:0 4px;align-self:center;white-space:nowrap}}
+.sxbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.sxbar label{display:flex;gap:6px;align-items:center;font-weight:700}
+.sxbar select,.sxbar input{width:auto;padding:6px 10px}
+.sxsum{color:var(--mute);font-size:14px;font-weight:600}
+.gridw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+table.grid{border-collapse:collapse;width:100%;font-size:14px}
+.grid th{background:#e3ede6;text-align:left;padding:8px;font-size:13px;line-height:1.3}
+.grid td{border-top:1px solid var(--line);padding:3px 4px;vertical-align:middle}
+.grid input,.grid select{width:100%;border:1px solid transparent;border-radius:6px;padding:6px;font-size:15px;background:transparent}
+.grid input:hover,.grid select:hover{border-color:var(--line)}
+.grid input:focus,.grid select:focus{background:#fff}
+.grid td.calc{font-weight:700;color:var(--green);text-align:right;padding-right:10px;white-space:nowrap}
+.grid .empty{padding:18px;color:var(--mute);text-align:center}
+.grid.rep td{padding:8px}
+.grid.rep td:not(:first-child),.grid.rep th:not(:first-child){text-align:right}
+.grid tr.cur td{background:var(--goldsoft)}.grid tr.tot td{font-weight:800;border-top:2px solid var(--green)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}.kpi small{display:block;color:var(--mute);font-weight:700}.kpi b{font-size:26px;color:var(--green)}.kpi span{margin-left:4px;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -98,7 +118,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-col
   <ol>
     <li>Đăng nhập GitHub, mở <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">trang tạo mã mới</a>.</li>
     <li>Token name: <i>Quản trị web Song Nhi</i>. Expiration: chọn thời hạn (ví dụ 1 năm).</li>
-    <li>Repository access: chọn <b>Only select repositories</b> → chọn <b>songnhinatural</b>.</li>
+    <li>Repository access: chọn <b>Only select repositories</b> → chọn <b>songnhinatural</b> và <b>songnhi-sanxuat</b>.</li>
     <li>Permissions → Repository permissions → <b>Contents: Read and write</b>.</li>
     <li>Bấm <b>Generate token</b>, sao chép mã và dán vào ô trên. Giữ mã như mật khẩu, không gửi cho ai.</li>
   </ol></details>
@@ -111,8 +131,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-col
     <button class="btn sm" id="previewBtn">Xem trước</button>
     <button class="btn sm" id="reloadBtn">Bỏ thay đổi</button>
     <a class="btn sm" href="../" target="_blank" rel="noopener">Mở web</a>
-    <a class="btn sm" href="https://claude.ai/artifact/KyjRPyZbJhc3CnoGWJPd8C" target="_blank" rel="noopener" title="Bảng riêng tư, chỉ người được chia sẻ mới mở được">Quản lý sản xuất</a>
-    <button class="btn sm gold" id="saveBtn">Lưu &amp; đăng lên web</button>
+    <button class="btn sm gold" id="saveBtn">Lưu thay đổi</button>
     <button class="btn sm" id="logoutBtn">Đăng xuất</button>
   </div>
   <div class="lay">
@@ -139,7 +158,9 @@ let TOKEN="",D=null,dataSha="",IMGS=[],pending={},dirty=false,tab="van_ban";
 
 function toast(m,k=""){const t=$("#toast");t.textContent=m;t.className="toast on "+k;clearTimeout(t._h);t._h=setTimeout(()=>t.className="toast",k==="err"?7000:3500)}
 function busy(on,t){$("#busy").classList.toggle("on",on);if(t)$("#busyT").textContent=t}
-function setDirty(v=true){dirty=v;$("#dirty").textContent=v?"● Có thay đổi chưa lưu":""}
+let webDirty=false,sxDirty=false;
+function refreshDirty(){dirty=webDirty||sxDirty;$("#dirty").textContent=dirty?"● Có thay đổi chưa lưu":""}
+function setDirty(v=true){if(v===false){webDirty=sxDirty=false}else if(String(tab).startsWith("sx_"))sxDirty=true;else webDirty=true;refreshDirty()}
 window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
 
 async function gh(path,opt={}){
@@ -174,7 +195,7 @@ async function loadAll(){
   D.van_ban=D.van_ban||{};D.trang=D.trang||{};
   try{const t=await gh(`/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`);
     IMGS=t.tree.filter(x=>x.type==="blob"&&/^img\/.+\.(jpe?g|png|svg|gif)$/i.test(x.path)&&!/(favicon|apple-touch|og\.jpg)/.test(x.path)).map(x=>x.path)}catch(e){IMGS=[]}
-  pending={};setDirty(false);
+  pending={};await loadSX();setDirty(false);
 }
 $("#reloadBtn").onclick=async()=>{if(dirty&&!confirm("Bỏ hết các thay đổi chưa lưu?"))return;busy(true,"Đang tải…");try{await loadAll();drawMain();toast("Đã tải lại nội dung đang có trên web")}catch(e){toast("Lỗi: "+e.message,"err")}busy(false)};
 
@@ -184,14 +205,17 @@ function clean(o){ // empty strings -> null, drop empty bank
   if(typeof o==="string"&&!o.trim())return null;return o;
 }
 async function save(){
-  if(!dirty){toast("Chưa có gì thay đổi");return}
-  const prob=validate();if(prob){toast(prob,"err");return}
+  if(!webDirty&&!sxDirty){toast("Chưa có gì thay đổi");return}
+  let ok=true;if(webDirty)ok=await saveWeb();if(ok&&sxDirty)await saveSX();
+}
+async function saveWeb(){
+  const prob=validate();if(prob){toast(prob,"err");return false}
   busy(true,"Đang lưu lên web…");
   try{
     const ref=await gh(`/repos/${OWNER}/${REPO}/git/ref/heads/${BRANCH}`);const head=ref.object.sha;
     const cm=await gh(`/repos/${OWNER}/${REPO}/git/commits/${head}`);
     const cur=await gh(`/repos/${OWNER}/${REPO}/contents/data.json?ref=${head}`);
-    if(cur.sha!==dataSha&&!confirm("Nội dung trên web vừa được sửa ở nơi khác sau khi chị mở trang này. Lưu sẽ ghi đè các thay đổi đó. Tiếp tục?")){busy(false);return}
+    if(cur.sha!==dataSha&&!confirm("Nội dung trên web vừa được sửa ở nơi khác sau khi chị mở trang này. Lưu sẽ ghi đè các thay đổi đó. Tiếp tục?")){busy(false);return false}
     const out=clean(D);if(out.lien_he&&out.lien_he.ngan_hang&&!Object.values(out.lien_he.ngan_hang).some(Boolean))out.lien_he.ngan_hang=null;
     const json=JSON.stringify(out,null,1)+"\n",used=json;
     const tree=[];
@@ -205,9 +229,9 @@ async function save(){
     await gh(`/repos/${OWNER}/${REPO}/git/refs/heads/${BRANCH}`,{method:"PATCH",body:JSON.stringify({sha:nc.sha})});
     dataSha=db.sha;for(const t of tree)if(t.path!=="data.json"&&!IMGS.includes(t.path))IMGS.unshift(t.path);
     for(const p of Object.keys(pending))if(tree.some(t=>t.path===p))delete pending[p];
-    setDirty(false);drawMain();toast("Đã lưu. Web sẽ cập nhật sau khoảng 1–2 phút.","ok");
-  }catch(e){toast(e.status===401?"Mã truy cập hết hạn, chị đăng nhập lại.":e.status===403||e.status===404?"Mã truy cập chưa có quyền ghi (Contents: Read and write).":e.status===409||e.status===422?"Web vừa thay đổi ở nơi khác. Chị bấm Lưu lại lần nữa.":"Lưu không được: "+e.message,"err")}
-  busy(false);
+    webDirty=false;refreshDirty();drawMain();toast("Đã lưu. Web sẽ cập nhật sau khoảng 1–2 phút.","ok");
+  }catch(e){toast(e.status===401?"Mã truy cập hết hạn, chị đăng nhập lại.":e.status===403||e.status===404?"Mã truy cập chưa có quyền ghi (Contents: Read and write).":e.status===409||e.status===422?"Web vừa thay đổi ở nơi khác. Chị bấm Lưu lại lần nữa.":"Lưu không được: "+e.message,"err");busy(false);return false}
+  busy(false);return true;
 }
 $("#saveBtn").onclick=save;
 function validate(){
@@ -284,7 +308,8 @@ const S={
  danh_gia:{t:"list",title:"ten",of:[{k:"ten",l:"Họ tên khách"},{k:"noi_o",l:"Nơi ở"},{k:"sao",l:"Số sao (1–5)",t:"num",min:1,max:5},{k:"noi_dung",l:"Nội dung",t:"area"},{k:"nguon",l:"Nguồn",h:"Ví dụ: Zalo, Facebook"}],neu:()=>({ten:"",noi_o:"",sao:5,noi_dung:"",nguon:"Zalo"})},
 };
 const SECTIONS=[
- ["van_ban","Chữ trên trang"],["trang","Ảnh & nội dung trang chủ"],["lien_he","Liên hệ & thanh toán"],["san_pham","Sản phẩm"],["qua_tang","Quà tặng"],["hinh_anh","Thư viện ảnh"],["bao_chi","Báo chí"],["cong_thuc","Công thức"],["danh_gia","Đánh giá khách hàng"]];
+ ["van_ban","Chữ trên trang"],["trang","Ảnh & nội dung trang chủ"],["lien_he","Liên hệ & thanh toán"],["san_pham","Sản phẩm"],["qua_tang","Quà tặng"],["hinh_anh","Thư viện ảnh"],["bao_chi","Báo chí"],["cong_thuc","Công thức"],["danh_gia","Đánh giá khách hàng"],
+ ["sx_tong","Tổng quan sản xuất"],["sx_me","Mẻ trồng"],["sx_thu","Thu hoạch"],["sx_vt","Vật tư"],["sx_nk","Nhật ký chăm sóc"]];
 const INTRO={
  van_ban:"Các tiêu đề và đoạn chữ cố định trên trang. Để trống ô nào thì web dùng chữ mặc định.",
  trang:"Logo, ảnh bìa lớn, các ô Nét độc đáo, câu chuyện, mốc thời gian, vòng tuần hoàn, các bước đặt hàng và chính sách ở chân trang.",
@@ -292,7 +317,12 @@ const INTRO={
  san_pham:"Bấm vào sản phẩm để mở và sửa. Dùng ↑ ↓ để đổi thứ tự hiển thị.",
  qua_tang:"Các gợi ý quà tặng trên nền xanh.",hinh_anh:"Ảnh trong thư viện “Hình ảnh trang trại”, theo đúng thứ tự.",
  bao_chi:"Bài báo, phóng sự. Web tự xếp bài mới nhất lên đầu theo ngày đăng.",cong_thuc:"Các món ăn gợi ý với nấm rơm.",
- danh_gia:"Mục này tự hiện trên web khi có ít nhất 1 ý kiến."};
+ danh_gia:"Mục này tự hiện trên web khi có ít nhất 1 ý kiến.",
+ sx_tong:"Tự tính từ các sổ bên dưới. Số liệu sản xuất lưu ở kho riêng tư, khách vào web không thấy.",
+ sx_me:"Mỗi mẻ một dòng, đặt Mã mẻ riêng (ví dụ P05-2612). Tổng thu và năng suất tự tính từ sổ Thu hoạch.",
+ sx_thu:"Mỗi lần hái một dòng. Ghi đúng Mã mẻ để số kg được cộng vào mẻ đó.",
+ sx_vt:"Rơm, meo, vôi, bao bì, điện nước, nhân công… Thành tiền tự tính.",
+ sx_nk:"Ghi nhiệt độ, độ ẩm, công việc. Khi có sự cố chọn “Xử lý sự cố” để được đếm ở Tổng quan."};
 
 /* ---------- builders ---------- */
 let uid=0;const nid=()=>"f"+(++uid);
@@ -365,7 +395,7 @@ function list(arr,f,open){
 function grp(title,nodes){const g=el(`<section class="grp"><h3>${esc(title)}</h3></section>`);nodes.forEach(n=>g.append(n));return g}
 
 /* ---------- views ---------- */
-function drawSide(){$("#side").innerHTML=SECTIONS.map(([k,l])=>`<button data-k="${k}" aria-current="${k===tab}">${esc(l)}</button>`).join("")}
+function drawSide(){$("#side").innerHTML='<div class="sidehd">Website</div>'+SECTIONS.map(([k,l])=>(k==="sx_tong"?'<div class="sidehd">Sản xuất (riêng tư)</div>':"")+`<button data-k="${k}" aria-current="${k===tab}">${esc(l)}</button>`).join("")}
 $("#side").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;tab=b.dataset.k;drawSide();drawMain();window.scrollTo(0,0)};
 function drawMain(){
   const m=$("#main");m.innerHTML=`<h2>${esc(SECTIONS.find(s=>s[0]===tab)[1])}</h2><p class="intro">${esc(INTRO[tab]||"")}</p>`;
@@ -383,7 +413,125 @@ function drawMain(){
     m.append(grp("Phí giao hàng",[field(D,{k:"phi_giao_hang",l:"Theo khu vực",t:"list",title:"khu_vuc",of:[{k:"khu_vuc",l:"Khu vực"},{k:"phi",l:"Phí (đồng)",t:"num"}],neu:()=>({khu_vuc:"",phi:null})})]));
     m.append(grp("Hình thức thanh toán",[field(D,{k:"thanh_toan",l:"",t:"list",title:"ten",of:[{k:"ten",l:"Tên hiển thị"},{k:"ma",l:"Mã",h:"CK là chuyển khoản, COD là trả khi nhận hàng"}],neu:()=>({ma:"",ten:""})})]));
   }
+  else if(tab.startsWith("sx_"))drawSX(m);
   else{const f=S[tab];if(tab==="danh_gia")m.append(el(`<div class="warn">Chỉ đăng ý kiến thật của khách, khi khách đồng ý.</div>`));m.append(list(D[tab]=D[tab]||[],f))}
+}
+
+/* ---------- SẢN XUẤT (kho riêng tư) ---------- */
+const SXREPO="songnhi-sanxuat",SXFILE="san_xuat.json";
+let SX=null,sxSha=null,sxErr="";const sxF={};
+const utf8ToB64=s=>{const b=new TextEncoder().encode(s);let r="";for(let i=0;i<b.length;i+=0x8000)r+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(r)};
+async function loadSX(){
+  SX=null;sxSha=null;sxErr="";
+  try{const f=await gh(`/repos/${OWNER}/${SXREPO}/contents/${SXFILE}`);SX=JSON.parse(b64ToUtf8(f.content));sxSha=f.sha}
+  catch(e){if(e.status===404){try{await gh(`/repos/${OWNER}/${SXREPO}`);SX={}}catch(e2){sxErr="noaccess"}}else if(e.status===403)sxErr="noaccess";else sxErr=e.message}
+  if(SX)for(const k of["me_trong","thu_hoach","vat_tu","nhat_ky"])if(!Array.isArray(SX[k]))SX[k]=[];
+}
+async function saveSX(){
+  if(!SX)return false;busy(true,"Đang lưu sổ sản xuất…");
+  try{
+    const body={message:"Cập nhật sổ sản xuất",content:utf8ToB64(JSON.stringify(SX,null,1)+"\n")};if(sxSha)body.sha=sxSha;
+    const r=await gh(`/repos/${OWNER}/${SXREPO}/contents/${SXFILE}`,{method:"PUT",body:JSON.stringify(body)});
+    sxSha=r.content.sha;sxDirty=false;refreshDirty();busy(false);toast("Đã lưu sổ sản xuất.","ok");return true;
+  }catch(e){busy(false);toast(e.status===409||e.status===422?"Sổ sản xuất vừa được sửa ở máy khác. Chị chép lại phần vừa nhập, bấm Bỏ thay đổi để tải bản mới rồi nhập lại.":e.status===401?"Mã truy cập hết hạn, chị đăng nhập lại.":e.status===403||e.status===404?"Mã truy cập chưa có quyền ghi vào kho songnhi-sanxuat.":"Lưu sổ sản xuất không được: "+e.message,"err");return false}
+}
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const ym=d=>String(d||"").slice(0,7);
+const num=v=>typeof v==="number"&&isFinite(v)?v:0;
+const fmt=(v,dp=1)=>v===""||v==null?"":Number(v).toLocaleString("vi-VN",{maximumFractionDigits:dp});
+const vnd=d=>String(d||"").split("-").reverse().join("/");
+const DONE=["Kết thúc","Hỏng"];
+const tongMe=ma=>ma?SX.thu_hoach.reduce((s,r)=>s+(r.ma_me===ma?num(r.kg):0),0):0;
+const SXT={
+ sx_me:{key:"me_trong",title:"Me trong",filter:"status",cols:[
+  {k:"ma",l:"Mã mẻ",w:110},{k:"phong",l:"Phòng",w:70},{k:"trang_thai",l:"Trạng thái",t:"select",opts:["Chuẩn bị rơm","Ủ tơ","Đang hái","Kết thúc","Hỏng"],w:130},
+  {k:"ngay_vo_rom",l:"Ngày vô rơm",t:"date"},{k:"ngay_cay_meo",l:"Ngày cấy meo",t:"date"},{k:"ngay_hai",l:"Ngày bắt đầu hái",t:"date"},{k:"ngay_ket_thuc",l:"Ngày kết thúc",t:"date"},
+  {k:"_tong",l:"Tổng thu (kg)",t:"calc",f:r=>r.ma?tongMe(r.ma):""},{k:"rom_kg",l:"Rơm (kg)",t:"num",w:90},
+  {k:"_ns",l:"Năng suất (kg nấm/100 kg rơm)",t:"calc",f:r=>r.ma&&r.rom_kg>0?tongMe(r.ma)/r.rom_kg*100:""},
+  {k:"meo_giong",l:"Meo giống",w:120},{k:"so_bich_meo",l:"Số bịch meo",t:"num",w:80},{k:"ghi_chu",l:"Ghi chú",w:220}],
+  neu:()=>({ma:"",phong:"",trang_thai:"Chuẩn bị rơm",ngay_vo_rom:today()})},
+ sx_thu:{key:"thu_hoach",title:"Thu hoach",filter:"month",cols:[
+  {k:"ngay",l:"Ngày",t:"date"},{k:"ma_me",l:"Mã mẻ",t:"me",w:110},{k:"phong",l:"Phòng",w:70},{k:"kg",l:"Sản lượng (kg)",t:"num",w:100},
+  {k:"phan_loai",l:"Phân loại",t:"select",opts:["Loại 1","Loại 2","Nấm nở"],w:100},{k:"nguoi_hai",l:"Người hái",w:110},{k:"ghi_chu",l:"Ghi chú",w:200}],
+  neu:()=>({ngay:today(),ma_me:"",phong:"",kg:null,phan_loai:"Loại 1"})},
+ sx_vt:{key:"vat_tu",title:"Vat tu",filter:"month",cols:[
+  {k:"ngay",l:"Ngày",t:"date"},{k:"loai",l:"Loại",t:"select",opts:["Rơm","Meo giống","Vôi","Bao bì","Điện nước","Nhân công","Khác"],w:110},
+  {k:"noi_dung",l:"Nội dung",w:180},{k:"so_luong",l:"Số lượng",t:"num",w:80},{k:"don_vi",l:"Đơn vị",w:70},{k:"don_gia",l:"Đơn giá (đ)",t:"num",w:100},
+  {k:"_tt",l:"Thành tiền (đ)",t:"calc",dp:0,f:r=>r.so_luong!=null&&r.don_gia!=null?num(r.so_luong)*num(r.don_gia):""},
+  {k:"nha_cung_cap",l:"Nhà cung cấp",w:130},{k:"ghi_chu",l:"Ghi chú",w:180}],
+  neu:()=>({ngay:today(),loai:"Rơm"})},
+ sx_nk:{key:"nhat_ky",title:"Nhat ky",filter:"month",cols:[
+  {k:"ngay",l:"Ngày",t:"date"},{k:"phong",l:"Phòng",w:70},{k:"ma_me",l:"Mã mẻ",t:"me",w:110},
+  {k:"cong_viec",l:"Công việc",t:"select",opts:["Kiểm tra","Tưới","Thông gió","Xử lý sự cố","Khác"],w:120},
+  {k:"nhiet_do",l:"Nhiệt độ (°C)",t:"num",w:80},{k:"do_am",l:"Độ ẩm (%)",t:"num",w:80},{k:"ghi_chu",l:"Ghi chú / sự cố",w:240},{k:"nguoi_ghi",l:"Người ghi",w:100}],
+  neu:()=>({ngay:today(),cong_viec:"Kiểm tra"})}
+};
+function drawSX(m){
+  if(sxErr==="noaccess"){m.append(el(`<div class="warn"><b>Mã truy cập chưa được cấp quyền vào kho sổ sản xuất.</b><br>Chị mở <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">trang mã truy cập GitHub</a> → bấm vào mã đang dùng → <b>Edit</b> → mục Repository access chọn thêm <b>songnhi-sanxuat</b> → Contents: Read and write → <b>Update</b>. Sau đó bấm “Bỏ thay đổi” ở trên để tải lại.</div>`));return}
+  if(sxErr||!SX){m.append(el(`<div class="warn">Chưa tải được sổ sản xuất: ${esc(sxErr||"lỗi không rõ")}. Bấm “Bỏ thay đổi” để thử lại.</div>`));return}
+  if(tab==="sx_tong")drawSXTong(m);else drawGrid(m,SXT[tab]);
+}
+function drawGrid(m,def){
+  const arr=SX[def.key];let fv=sxF[tab];
+  const bar=el(`<div class="sxbar"></div>`);
+  if(def.filter==="month"){const cur=ym(today());const months=[...new Set([cur,...arr.map(r=>ym(r.ngay)).filter(Boolean)])].sort().reverse();if(fv==null)fv=sxF[tab]=cur;
+    bar.innerHTML=`<label>Tháng <select id="sxF"><option value="">Tất cả</option>${months.map(x=>`<option value="${x}">${x.slice(5)}/${x.slice(0,4)}</option>`).join("")}</select></label>`}
+  else{if(fv==null)fv=sxF[tab]="dang";bar.innerHTML=`<label>Hiện <select id="sxF"><option value="dang">Mẻ đang chạy</option><option value="">Tất cả các mẻ</option></select></label>`}
+  bar.insertAdjacentHTML("beforeend",`<button class="btn sm pri" id="sxAdd">+ Thêm dòng</button><button class="btn sm" id="sxCsv">Tải về Excel (CSV)</button><span id="sxSum" class="sxsum"></span>`);
+  m.append(bar);
+  const sel=bar.querySelector("#sxF");sel.value=fv;sel.onchange=()=>{sxF[tab]=sel.value;drawMain()};
+  bar.querySelector("#sxAdd").onclick=()=>{const r=def.neu();arr.unshift(r);setDirty();if(def.filter==="month")sxF[tab]=ym(r.ngay);drawMain();const f=$("#main tbody input");f&&f.focus()};
+  bar.querySelector("#sxCsv").onclick=()=>csv(def,arr);
+  const show=arr.filter(r=>def.filter==="month"?(!fv||ym(r.ngay)===fv||!r.ngay):(!fv||!DONE.includes(r.trang_thai)));
+  const wrap=el(`<div class="gridw"><table class="grid"><thead><tr>${def.cols.map(c=>`<th style="min-width:${c.w||(c.t==="date"?140:100)}px">${esc(c.l)}</th>`).join("")}<th aria-label="Xóa"></th></tr></thead><tbody></tbody></table></div>`);
+  const tb=wrap.querySelector("tbody");
+  const sum=()=>{const s=$("#sxSum");if(!s)return;let t=`${show.length} dòng`;if(def.key==="thu_hoach")t+=` · Tổng ${fmt(show.reduce((a,r)=>a+num(r.kg),0))} kg`;if(def.key==="vat_tu")t+=` · Tổng ${fmt(show.reduce((a,r)=>a+num(r.so_luong)*num(r.don_gia),0),0)} đ`;s.textContent=t};
+  if(!show.length)tb.innerHTML=`<tr><td colspan="${def.cols.length+1}" class="empty">Chưa có dòng nào${fv?" trong mục đang lọc":""}. Bấm “+ Thêm dòng”.</td></tr>`;
+  show.forEach(r=>{const tr=document.createElement("tr");const calcs=[];
+    def.cols.forEach(c=>{const td=document.createElement("td");
+      if(c.t==="calc"){td.className="calc";const upd=()=>{const v=c.f(r);td.textContent=v===""?"":fmt(v,c.dp??1)};upd();calcs.push(upd)}
+      else if(c.t==="select"){const s=document.createElement("select");s.innerHTML=`<option value=""></option>`+c.opts.map(o=>`<option>${esc(o)}</option>`).join("");
+        if(r[c.k]&&!c.opts.includes(r[c.k]))s.insertAdjacentHTML("beforeend",`<option>${esc(r[c.k])}</option>`);
+        s.value=r[c.k]||"";s.setAttribute("aria-label",c.l);s.onchange=()=>{r[c.k]=s.value||null;setDirty();calcs.forEach(f=>f());sum()};td.append(s)}
+      else{const i=document.createElement("input");i.type=c.t==="date"?"date":c.t==="num"?"number":"text";
+        if(c.t==="num"){i.step="any";i.inputMode="decimal"}if(c.t==="me")i.setAttribute("list","dlMe");
+        i.value=r[c.k]??"";i.setAttribute("aria-label",c.l);i.dataset.k=c.k;
+        i.oninput=()=>{r[c.k]=c.t==="num"?(i.value===""?null:Number(i.value)):(i.value.trim()?i.value:null);setDirty();calcs.forEach(f=>f());sum()};
+        if(c.t==="me")i.addEventListener("change",()=>{const me=SX.me_trong.find(x=>x.ma===i.value);if(me&&me.phong&&!r.phong){r.phong=me.phong;const p=tr.querySelector('[data-k="phong"]');if(p)p.value=me.phong}});
+        td.append(i)}
+      tr.append(td)});
+    const tdx=document.createElement("td");const x=el(`<button class="btn sm del" aria-label="Xóa dòng">✕</button>`);
+    x.onclick=()=>{if(confirm("Xóa dòng này?")){arr.splice(arr.indexOf(r),1);setDirty();drawMain()}};tdx.append(x);tr.append(tdx);tb.append(tr)});
+  m.append(wrap);
+  m.append(el(`<datalist id="dlMe">${SX.me_trong.filter(x=>x.ma).map(x=>`<option value="${esc(x.ma)}">${x.phong?"Phòng "+esc(x.phong):""}</option>`).join("")}</datalist>`));
+  sum();
+}
+function csv(def,arr){
+  const q=v=>{v=v==null?"":String(v);return/[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const lines=[def.cols.map(c=>q(c.l)).join(",")].concat(arr.map(r=>def.cols.map(c=>q(c.t==="calc"?c.f(r):r[c.k])).join(",")));
+  const b=new Blob(["﻿"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"});const a=document.createElement("a");
+  a.href=URL.createObjectURL(b);a.download=`${def.title.replace(/ /g,"_")}_${today()}.csv`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+function drawSXTong(m){
+  const mo=sxF.sx_tong||ym(today()),y=mo.slice(0,4);
+  const bar=el(`<div class="sxbar"><label>Tháng <input type="month" id="sxM" value="${mo}"></label></div>`);m.append(bar);
+  bar.querySelector("#sxM").onchange=e=>{sxF.sx_tong=e.target.value||ym(today());drawMain()};
+  const T=SX.thu_hoach,V=SX.vat_tu,N=SX.nhat_ky,M=SX.me_trong;
+  const kgOf=k=>T.filter(r=>ym(r.ngay)===k).reduce((a,r)=>a+num(r.kg),0);
+  const vtOf=k=>V.filter(r=>ym(r.ngay)===k).reduce((a,r)=>a+num(r.so_luong)*num(r.don_gia),0);
+  const scOf=k=>N.filter(r=>ym(r.ngay)===k&&r.cong_viec==="Xử lý sự cố").length;
+  const kgY=T.filter(r=>String(r.ngay||"").startsWith(y+"-")).reduce((a,r)=>a+num(r.kg),0);
+  const run=M.filter(r=>r.ma&&!DONE.includes(r.trang_thai));
+  m.append(el(`<div class="kpis">${[["Mẻ đang chạy",run.length,""],["Sản lượng tháng "+mo.slice(5)+"/"+y,fmt(kgOf(mo)),"kg"],["Sản lượng năm "+y,fmt(kgY),"kg"],["Chi vật tư tháng",fmt(vtOf(mo),0),"đ"],["Sự cố trong tháng",scOf(mo),""]].map(([l,v,u])=>`<div class="kpi"><small>${esc(l)}</small><b>${esc(v)}</b><span>${u}</span></div>`).join("")}</div>`));
+  let rows="",tk=0,tv=0,tm=0,ts=0;
+  for(let i=1;i<=12;i++){const k=`${y}-${String(i).padStart(2,"0")}`,a=kgOf(k),b=vtOf(k),c=M.filter(r=>ym(r.ngay_cay_meo)===k).length,d=scOf(k);tk+=a;tv+=b;tm+=c;ts+=d;
+    rows+=`<tr${k===mo?' class="cur"':""}><td>${i}/${y}</td><td>${fmt(a)}</td><td>${fmt(b,0)}</td><td>${c}</td><td>${d}</td></tr>`}
+  m.append(grp("Theo từng tháng năm "+y,[el(`<div class="gridw"><table class="grid rep"><thead><tr><th>Tháng</th><th>Sản lượng (kg)</th><th>Chi vật tư (đ)</th><th>Mẻ cấy meo</th><th>Sự cố</th></tr></thead><tbody>${rows}<tr class="tot"><td>Cả năm</td><td>${fmt(tk)}</td><td>${fmt(tv,0)}</td><td>${tm}</td><td>${ts}</td></tr></tbody></table></div>`)]));
+  const byRoom={};T.filter(r=>ym(r.ngay)===mo).forEach(r=>{const p=r.phong||"(chưa ghi phòng)";byRoom[p]=(byRoom[p]||0)+num(r.kg)});
+  const rr=Object.entries(byRoom).sort((a,b)=>b[1]-a[1]);
+  m.append(grp("Sản lượng theo phòng, tháng "+mo.slice(5)+"/"+y,[rr.length?el(`<div class="gridw"><table class="grid rep"><thead><tr><th>Phòng</th><th>Sản lượng (kg)</th></tr></thead><tbody>${rr.map(([p,v])=>`<tr><td>${esc(p)}</td><td>${fmt(v)}</td></tr>`).join("")}</tbody></table></div>`):el(`<p class="intro">Chưa có số liệu thu hoạch trong tháng này.</p>`)]));
+  const td0=Date.parse(today());
+  m.append(grp("Mẻ đang chạy",[run.length?el(`<div class="gridw"><table class="grid rep"><thead><tr><th>Mã mẻ</th><th>Phòng</th><th>Trạng thái</th><th>Cấy meo</th><th>Số ngày từ cấy meo</th><th>Đã thu (kg)</th></tr></thead><tbody>${run.map(r=>`<tr><td>${esc(r.ma)}</td><td>${esc(r.phong)}</td><td>${esc(r.trang_thai)}</td><td>${esc(vnd(r.ngay_cay_meo))}</td><td>${r.ngay_cay_meo?Math.floor((td0-Date.parse(r.ngay_cay_meo))/864e5):""}</td><td>${fmt(tongMe(r.ma))}</td></tr>`).join("")}</tbody></table></div>`):el(`<p class="intro">Chưa có mẻ nào đang chạy. Thêm mẻ ở mục “Mẻ trồng”.</p>`)]));
 }
 
 /* ---------- start ---------- */
