@@ -329,5 +329,34 @@
    "anh": "img/fb_canh.jpg",
    "chu_thich": "Canh nấm rơm nấu tại nhà"
   }
- ]
+ ],
+ "qua_tang": [
+  {
+   "ten": "Sum vầy bữa cơm",
+   "nhan": null,
+   "anh": "img/plate.jpg",
+   "mo_ta": "Nấm rơm búp tươi cho bữa cơm gia đình ngày đoàn viên."
+  },
+  {
+   "ten": "Quà quê biếu người thân",
+   "nhan": null,
+   "anh": "img/bags2.jpg",
+   "mo_ta": "Nấm rơm đóng túi có nhãn Trại Nấm Song Nhi, gửi tặng người thân."
+  },
+  {
+   "ten": "Quà cho người yêu cây",
+   "nhan": null,
+   "anh": "img/phanrom.jpg",
+   "mo_ta": "Phân rơm SN ủ từ rơm sau trồng nấm, món quà nhỏ cho nhà vườn, người trồng rau."
+  }
+ ],
+ "danh_gia": [],
+ "_danh_gia_huong_dan": "Chỉ thêm ý kiến THẬT của khách, có sự đồng ý của khách. Mục 'Cảm nhận của khách hàng' tự hiện khi có ít nhất 1 ý kiến.",
+ "_danh_gia_vi_du": {
+  "ten": "Họ tên khách",
+  "noi_o": "TP. Cao Lãnh",
+  "sao": 5,
+  "noi_dung": "Nội dung ý kiến khách viết",
+  "nguon": "Zalo"
+ }
 }
