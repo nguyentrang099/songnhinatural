@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://songnhinatural.com/sitemap.xml

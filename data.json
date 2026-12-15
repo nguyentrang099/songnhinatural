@@ -1,0 +1,333 @@
+{
+ "_huong_dan": "File cấu hình website Trại Nấm Song Nhi. Sửa nội dung trong file này, không cần sửa index.html. Giá ghi số nguyên VND (ví dụ 60000), để null nếu chưa có giá. Trạng thái sản phẩm dùng một trong các mã ở mục 'trang_thai'.",
+ "lien_he": {
+  "ten": "Trại Nấm Song Nhi",
+  "dien_thoai": "0988 859 516",
+  "zalo": "0988859516",
+  "dia_chi": "Ấp Công Tạo, xã Tân Hồng, tỉnh Đồng Tháp",
+  "gio_hoat_dong": null,
+  "facebook": null,
+  "email": null,
+  "ngan_hang": null,
+  "_ngan_hang_vi_du": {
+   "ngan_hang": "Tên ngân hàng",
+   "so_tai_khoan": "0123456789",
+   "chu_tai_khoan": "TÊN CHỦ TÀI KHOẢN"
+  }
+ },
+ "thanh_toan": [
+  {
+   "ma": "COD",
+   "ten": "Trả tiền khi nhận hàng (COD)"
+  },
+  {
+   "ma": "CK",
+   "ten": "Chuyển khoản ngân hàng"
+  }
+ ],
+ "phi_giao_hang": [],
+ "_phi_giao_hang_vi_du": [
+  {
+   "khu_vuc": "Trong huyện Tân Hồng",
+   "phi": 15000
+  }
+ ],
+ "trang_thai": {
+  "nhan-dat": {
+   "nhan": "Nhận đặt hàng",
+   "dat_duoc": true
+  },
+  "con-hang": {
+   "nhan": "Còn hàng",
+   "dat_duoc": true
+  },
+  "sap-het": {
+   "nhan": "Sắp hết",
+   "dat_duoc": true
+  },
+  "dat-truoc": {
+   "nhan": "Nhận đặt trước",
+   "dat_duoc": true
+  },
+  "tam-het": {
+   "nhan": "Tạm hết",
+   "dat_duoc": false
+  },
+  "sap-ra-mat": {
+   "nhan": "Sắp ra mắt",
+   "dat_duoc": false
+  }
+ },
+ "san_pham": [
+  {
+   "id": "nam-tuoi",
+   "nhom": "Nấm tươi",
+   "ten": "Nấm rơm tươi (búp)",
+   "anh": [
+    "img/plate.jpg",
+    "img/fb_bup.jpg",
+    "img/fb_khay.jpg"
+   ],
+   "bieu_tuong": "fresh",
+   "nhan": "OCOP 3 sao",
+   "trang_thai": "nhan-dat",
+   "quy_cach": [
+    {
+     "ten": "200g",
+     "gia": null
+    },
+    {
+     "ten": "500g",
+     "gia": null
+    },
+    {
+     "ten": "1kg",
+     "gia": null
+    }
+   ],
+   "tom_tat": "Búp tròn, chắc",
+   "mo_ta": "Nấm rơm búp trồng trong nhà trên rơm của bà con trồng lúa, trong phòng kiểm soát nhiệt độ và độ ẩm. Nấm được thu hoạch khi vừa đạt độ tươi ngon.",
+   "bao_quan": null,
+   "noi_bat": true
+  },
+  {
+   "id": "phan-rom",
+   "nhom": "Phân hữu cơ",
+   "ten": "Phân rơm SN",
+   "anh": [
+    "img/phanrom.jpg"
+   ],
+   "bieu_tuong": "dry",
+   "nhan": "Từ rơm trồng nấm",
+   "trang_thai": "nhan-dat",
+   "quy_cach": [
+    {
+     "ten": "Túi",
+     "gia": null
+    }
+   ],
+   "tom_tat": "Phân hữu cơ ủ từ rơm sau trồng nấm",
+   "mo_ta": "Rơm sau khi trồng nấm được ủ thành phân hữu cơ. Công dụng: cung cấp dinh dưỡng cho cây trồng, giữ ẩm và tạo độ thoáng khí cho đất.",
+   "bao_quan": "Cách dùng: bón trực tiếp như các loại phân khác với lượng tùy loại cây, hoặc phối trộn với xơ dừa, đất, tro trấu làm giá thể trồng cây.",
+   "noi_bat": true
+  },
+  {
+   "id": "nuoc-mam",
+   "nhom": "Chế biến",
+   "ten": "Nước mắm nấm rơm chay",
+   "anh": [],
+   "bieu_tuong": "sauce",
+   "nhan": null,
+   "trang_thai": "sap-ra-mat",
+   "quy_cach": [],
+   "tom_tat": "Làm từ nấm rơm, dùng cho món chay",
+   "mo_ta": "Sản phẩm trại nghiên cứu nhiều năm, làm từ nấm rơm trồng tại trại, dùng chấm, nêm và ướp cho món chay.",
+   "bao_quan": null,
+   "noi_bat": true
+  },
+  {
+   "id": "meo",
+   "nhom": "Phôi / meo nấm",
+   "ten": "Meo giống nấm rơm",
+   "anh": [
+    "img/meo.jpg"
+   ],
+   "ghi_chu_anh": "Ảnh minh họa",
+   "bieu_tuong": "spawn",
+   "nhan": null,
+   "trang_thai": "dat-truoc",
+   "quy_cach": [
+    {
+     "ten": "Theo số lượng",
+     "gia": null
+    }
+   ],
+   "tom_tat": "Cho bà con muốn trồng nấm",
+   "mo_ta": "Meo giống cho hộ muốn trồng nấm rơm. Nhận đặt trước theo số lượng qua Zalo.",
+   "bao_quan": null,
+   "noi_bat": false
+  }
+ ],
+ "bao_chi": [
+  {
+   "nguon": "Quân đội Nhân dân",
+   "loai": "bao",
+   "logo": "img/qdnd.png",
+   "ngay": "2026-01-30",
+   "tieu_de": "Nấm rơm sạch OCOP 3 sao đắt hàng dịp Tết",
+   "mo_ta": "Từ 2 nhà nấm năm 2017 lên 48 nhà nấm, sản phẩm đạt OCOP 3 sao; rơm sau khi trồng nấm được làm thành phân hữu cơ.",
+   "link": "https://www.qdnd.vn/kinh-te/tin-tuc/nam-rom-sach-ocop-3-sao-dat-hang-dip-tet-1023815"
+  },
+  {
+   "nguon": "VOV",
+   "loai": "bao",
+   "logo": "img/vov.svg",
+   "ngay": "2024-11-13",
+   "tieu_de": "Cô gái 9X bỏ tiền tỷ khởi nghiệp bằng nấm rơm và kết quả ngoài mong đợi",
+   "mo_ta": "Bài viết kể về hệ thống nhà kính hơn 2 tỷ đồng, sản lượng vài chục tấn nấm mỗi năm và sản phẩm nước mắm nấm rơm đang thử nghiệm.",
+   "link": "https://vov.vn/kinh-te/co-gai-9x-bo-tien-ty-khoi-nghiep-bang-nam-rom-va-ket-qua-ngoai-mong-doi-post1135136.vov"
+  },
+  {
+   "nguon": "Báo Cần Thơ",
+   "loai": "bao",
+   "logo": "img/baocantho.png",
+   "ngay": "2024-07-02",
+   "tieu_de": "Mô hình trồng nấm rơm trong nhà hiệu quả bất ngờ",
+   "mo_ta": "Vì sao trồng nấm trong nhà thay vì ngoài trời, và kế hoạch thu mua rơm của nông dân để không phải đốt bỏ.",
+   "link": "https://baocantho.com.vn/mo-hinh-trong-nam-rom-trong-nha-hieu-qua-bat-ngo-a175576.html"
+  },
+  {
+   "nguon": "Dân trí",
+   "loai": "bao",
+   "logo": "img/dantri.svg",
+   "ngay": "2023-10-02",
+   "tieu_de": "Vợ chồng trẻ miền Tây thu tiền triệu mỗi ngày với trại nấm \"khổng lồ\"",
+   "mo_ta": "Từ số vốn 2 triệu đồng đến trang trại 48 phòng trồng, có thể cho trên 30 tấn nấm mỗi năm khi chạy hết công suất.",
+   "link": "https://dantri.com.vn/lao-dong-viec-lam/vo-chong-tre-mien-tay-thu-tien-trieu-moi-ngay-voi-trai-nam-khong-lo-20231002073723583.htm"
+  },
+  {
+   "nguon": "VnExpress",
+   "loai": "bao",
+   "logo": "img/vnexpress.png",
+   "ngay": "2023-08-20",
+   "tieu_de": "Vợ chồng miền Tây thu gần nửa tỷ đồng mỗi năm từ nấm rơm",
+   "mo_ta": "Hành trình từ vài kệ nấm trong nhà kính nhỏ đến dãy phòng trồng xây gạch, luân canh 8–12 vụ mỗi năm.",
+   "link": "https://vnexpress.net/vo-chong-mien-tay-thu-gan-nua-ty-dong-moi-nam-tu-nam-rom-4643216.html"
+  },
+  {
+   "nguon": "Truyền hình Đồng Tháp",
+   "loai": "tv",
+   "logo": "img/thdt.png",
+   "ngay": "2022-05-25",
+   "tieu_de": "Đôi vợ chồng trẻ trồng nấm rơm sạch ở huyện Tân Hồng",
+   "mo_ta": "Phóng sự chương trình Khởi nghiệp trên kênh YouTube chính thức của Đài PT-TH Đồng Tháp.",
+   "link": "https://www.youtube.com/watch?v=yINNZ6gFOII"
+  },
+  {
+   "nguon": "Diễn đàn Doanh nghiệp",
+   "loai": "bao",
+   "logo": "img/ddnd.png",
+   "ngay": "2021-12-31",
+   "tieu_de": "Nữ thanh niên khởi nghiệp từ mô hình trồng nấm rơm trong nhà kính",
+   "mo_ta": "Bài đăng theo Báo Đồng Tháp: nấm trồng từ rơm có sẵn ở địa phương, đầu ra ổn định ở TP.HCM và Campuchia.",
+   "link": "https://diendandoanhnghiep.vn/nu-thanh-nien-khoi-nghiep-tu-mo-hinh-trong-nam-rom-trong-nha-kinh-10036311.html"
+  },
+  {
+   "nguon": "Truyền hình Đồng Tháp",
+   "loai": "tv",
+   "logo": "img/thdt.png",
+   "ngay": null,
+   "tieu_de": "Nữ thanh niên ở huyện Tân Hồng với mô hình trồng nấm rơm khép kín",
+   "mo_ta": "Phóng sự về mô hình khép kín từ rơm rạ đến nấm, trên kênh YouTube chính thức của Đài PT-TH Đồng Tháp.",
+   "link": "https://www.youtube.com/watch?v=sNzfyMn0A7I"
+  }
+ ],
+ "cong_thuc": [
+  {
+   "ten": "Nấm rơm kho tiêu chay",
+   "thoi_gian": "Khoảng 20 phút",
+   "buoc": [
+    "Rửa nhẹ 300g nấm rơm, cắt đôi búp lớn, để ráo.",
+    "Phi thơm hành boa-rô với chút dầu, cho nấm vào đảo cho săn.",
+    "Nêm nước tương, chút đường, tiêu; kho lửa nhỏ đến khi nước sệt lại.",
+    "Rắc thêm tiêu xay, ăn với cơm nóng."
+   ]
+  },
+  {
+   "ten": "Canh nấm rơm rau ngót",
+   "thoi_gian": "Khoảng 15 phút",
+   "buoc": [
+    "Nấu sôi khoảng 1 lít nước.",
+    "Cho 200g nấm rơm đã rửa vào, nấu sôi lại vài phút.",
+    "Thêm rau ngót, nêm vừa ăn rồi tắt bếp khi rau vừa chín."
+   ]
+  },
+  {
+   "ten": "Nấm rơm xào rau củ",
+   "thoi_gian": "Khoảng 15 phút",
+   "buoc": [
+    "Cắt nấm rơm, cà rốt, đậu que vừa ăn.",
+    "Phi tỏi, xào cà rốt và đậu que trước cho gần chín.",
+    "Cho nấm vào xào lửa lớn 2–3 phút, nêm vừa ăn."
+   ]
+  }
+ ],
+ "hinh_anh": [
+  {
+   "anh": "img/harvest2.jpg",
+   "chu_thich": "Thu hái nấm trong phòng trồng"
+  },
+  {
+   "anh": "img/harvest1.jpg",
+   "chu_thich": "Chăm sóc luống nấm trên kệ nhiều tầng"
+  },
+  {
+   "anh": "img/straw.jpg",
+   "chu_thich": "Xử lý rơm rạ trước khi trồng nấm"
+  },
+  {
+   "anh": "img/closeup.jpg",
+   "chu_thich": "Nấm rơm mọc trên luống rơm"
+  },
+  {
+   "anh": "img/macro2.jpg",
+   "chu_thich": "Nấm búp đang lên đều"
+  },
+  {
+   "anh": "img/pile.jpg",
+   "chu_thich": "Nấm vừa thu hái"
+  },
+  {
+   "anh": "img/bags2.jpg",
+   "chu_thich": "Nấm đóng túi lưới có nhãn trại"
+  },
+  {
+   "anh": "img/bagsmany.jpg",
+   "chu_thich": "Nấm chuẩn bị giao cho khách"
+  },
+  {
+   "anh": "img/building.jpg",
+   "chu_thich": "Khu nhà trồng nấm của trại"
+  },
+  {
+   "anh": "img/fb_luong.jpg",
+   "chu_thich": "Cụm nấm rơm mọc trên luống"
+  },
+  {
+   "anh": "img/fb_luong2.jpg",
+   "chu_thich": "Nấm rơm lên chùm trên rơm"
+  },
+  {
+   "anh": "img/fb_thuhai.jpg",
+   "chu_thich": "Nấm vừa hái còn dính rơm"
+  },
+  {
+   "anh": "img/fb_khay.jpg",
+   "chu_thich": "Khay nấm sau thu hoạch"
+  },
+  {
+   "anh": "img/fb_bup.jpg",
+   "chu_thich": "Nấm búp chắc, tròn đều"
+  },
+  {
+   "anh": "img/fb_canhan.jpg",
+   "chu_thich": "Cận cảnh nấm búp"
+  },
+  {
+   "anh": "img/fb_mau.jpg",
+   "chu_thich": "Nấm rơm để ráo trước khi đóng gói"
+  },
+  {
+   "anh": "img/fb_can.jpg",
+   "chu_thich": "Cân nấm cho khách"
+  },
+  {
+   "anh": "img/fb_ro.jpg",
+   "chu_thich": "Nấm rơm tươi bán lẻ"
+  },
+  {
+   "anh": "img/fb_canh.jpg",
+   "chu_thich": "Canh nấm rơm nấu tại nhà"
+  }
+ ]
+}
