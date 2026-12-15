@@ -64,7 +64,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 .drawer.on{display:grid;gap:2px}.drawer a{color:#fff;text-decoration:none;font-weight:600;font-size:18px;padding:12px 4px;border-bottom:1px solid #ffffff22}
 </style>
 <header class="top"><div class="wrap">
-  <a class="logo" href="#trang-chu" aria-label="Trại Nấm Song Nhi – về đầu trang"><span class="lg"><img src="img/logo.png" alt="" width="46" height="46"></span><span>Trại Nấm Song Nhi</span></a>
+  <a class="logo" href="#trang-chu" aria-label="Trại Nấm Song Nhi – về đầu trang"><span class="lg"><img id="logoImg" src="img/logo.png" alt="" width="46" height="46"></span><span>Trại Nấm Song Nhi</span></a>
   <nav id="nav" aria-label="Menu chính"><a href="#san-pham">Sản phẩm</a><a href="#qua-tang">Quà tặng</a><a href="#gioi-thieu">Về Song Nhi</a><a href="#bao-chi">Báo chí</a><a href="#dat-hang">Cách đặt hàng</a><a href="#lien-he">Liên hệ</a></nav>
   <a class="btn pri hcta" href="#san-pham">Đặt hàng</a>
   <button class="ib" id="themeBtn" aria-label="Chuyển giao diện sáng hoặc tối"></button>
@@ -86,12 +86,12 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 @media(min-width:1024px){.hero .wrap{padding-bottom:80px}.hero::after{background:linear-gradient(90deg,#0f2417f0 0%,#0f2417b0 45%,#0f241722 100%)}.hero{align-items:center}}
 </style>
 <section class="hero" id="trang-chu">
-  <picture><source srcset="img/hero.webp" type="image/webp"><img src="img/hero.jpg" alt="Nấm rơm mọc trên luống rơm trong phòng trồng của Trại Nấm Song Nhi" width="1600" height="999" fetchpriority="high"></picture>
+  <picture id="heroPic"><source srcset="img/hero.webp" type="image/webp"><img src="img/hero.jpg" alt="Nấm rơm mọc trên luống rơm trong phòng trồng của Trại Nấm Song Nhi" width="1600" height="999" fetchpriority="high"></picture>
   <div class="wrap">
-    <p class="sub">Nấm rơm quê Tân Hồng, Đồng Tháp</p>
-    <h1>Trại Nấm Song Nhi – Tươi ngon từ tâm, an lành cho mỗi bữa cơm</h1>
+    <p class="sub" data-t="hero_nho">Nấm rơm quê Tân Hồng, Đồng Tháp</p>
+    <h1 data-t="hero_tieu_de">Trại Nấm Song Nhi – Tươi ngon từ tâm, an lành cho mỗi bữa cơm</h1>
     <hr class="rule">
-    <p>Từ những cọng rơm quê được chọn lọc, Trại Nấm Song Nhi chăm chút từng mẻ nấm trong môi trường trồng được kiểm soát nhiệt độ và độ ẩm. Nấm được thu hoạch khi vừa đạt độ tươi ngon, giữ trọn hương vị tự nhiên, mang đến nguồn thực phẩm gần gũi cho bữa cơm gia đình.</p>
+    <p data-t="hero_mo_ta">Từ những cọng rơm quê được chọn lọc, Trại Nấm Song Nhi chăm chút từng mẻ nấm trong môi trường trồng được kiểm soát nhiệt độ và độ ẩm. Nấm được thu hoạch khi vừa đạt độ tươi ngon, giữ trọn hương vị tự nhiên, mang đến nguồn thực phẩm gần gũi cho bữa cơm gia đình.</p>
     <div class="acts"><a class="btn pri" href="#san-pham">Xem sản phẩm</a><a class="btn ghost" href="#lien-he">Liên hệ</a></div>
   </div>
 </section>
@@ -108,9 +108,9 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 .ft h3{margin:0 0 6px}.ft p{margin:0;color:var(--mute);font-size:15px}
 </style>
 <section id="doc-dao"><div class="wrap">
-  <span class="eyebrow">Vì sao chọn Song Nhi</span>
-  <h2>Nét độc đáo</h2><hr class="rule">
-  <div class="feat">
+  <span class="eyebrow" data-t="docdao_nho">Vì sao chọn Song Nhi</span>
+  <h2 data-t="docdao_tieu_de">Nét độc đáo</h2><hr class="rule">
+  <div class="feat" id="feat">
     <article class="ft"><picture><source srcset="img/rom.webp" type="image/webp"><img src="img/rom.jpg" alt="Luống rơm trên kệ nhiều tầng trong phòng trồng nấm" loading="lazy"></picture><div><b>01</b><h3>Rơm quê chọn lọc</h3><p>Rơm mua từ bà con trồng lúa địa phương, thay vì để đốt ngoài đồng.</p></div></article>
     <article class="ft"><picture><source srcset="img/harvest1.webp" type="image/webp"><img src="img/harvest1.jpg" alt="Luống nấm trên kệ trong phòng trồng" loading="lazy"></picture><div><b>02</b><h3>Trồng trong nhà</h3><p>Phòng trồng kiểm soát nhiệt độ và độ ẩm; 48 phòng trên 1.500 m² (Dân trí, 2023).</p></div></article>
     <article class="ft"><picture><source srcset="img/phanrom.webp" type="image/webp"><img src="img/phanrom.jpg" alt="Túi Phân rơm SN" loading="lazy"></picture><div><b>03</b><h3>Vòng tuần hoàn khép kín</h3><p>Rơm sau trồng nấm được ủ thành Phân rơm SN, trở lại với cây trồng.</p></div></article>
@@ -125,7 +125,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 @media(min-width:1024px){.strip small{width:auto}}
 .strip img{height:22px;width:auto;display:block;background:#fff;border-radius:6px;padding:4px 7px;box-sizing:content-box}
 </style>
-<div class="strip"><div class="wrap" id="strip"><small>Được giới thiệu trên</small></div></div>
+<div class="strip"><div class="wrap" id="strip"><small data-t="strip_nhan">Được giới thiệu trên</small></div></div>
 
 <style>
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
@@ -154,8 +154,8 @@ select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:
 .state{padding:24px;border:2px dashed var(--line);border-radius:16px;color:var(--mute)}
 </style>
 <section id="san-pham"><div class="wrap">
-  <h2>Sản phẩm</h2><hr class="rule">
-  <p class="lead">Chọn sản phẩm và thêm vào giỏ. Trại xác nhận đơn, giá và phí giao qua Zalo.</p>
+  <h2 data-t="sp_tieu_de">Sản phẩm</h2><hr class="rule">
+  <p class="lead" data-t="sp_mo_ta">Chọn sản phẩm và thêm vào giỏ. Trại xác nhận đơn, giá và phí giao qua Zalo.</p>
   <div class="tools"><div class="tabs" id="cats" role="group" aria-label="Lọc theo loại"></div>
     <label class="sr" for="sort">Sắp xếp</label><select id="sort"><option value="">Mặc định</option><option value="asc">Giá tăng dần</option><option value="desc">Giá giảm dần</option></select></div>
   <div class="grid" id="plist" aria-live="polite"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
@@ -174,11 +174,11 @@ select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:
 .gf .tagg{display:inline-block;margin-bottom:8px;font-size:12px;font-weight:700;background:var(--gold);color:#1b1500;padding:2px 8px;border-radius:8px}
 </style>
 <section id="qua-tang"><div class="wrap">
-  <span class="eyebrow">Quà quê Đồng Tháp</span>
-  <h2>Món quà từ trang trại</h2><hr class="rule">
-  <p class="lead">Gợi ý quà biếu từ sản phẩm của trại. Hỏi gói quà và số lượng qua Zalo.</p>
+  <span class="eyebrow" data-t="qt_nho">Quà quê Đồng Tháp</span>
+  <h2 data-t="qt_tieu_de">Món quà từ trang trại</h2><hr class="rule">
+  <p class="lead" data-t="qt_mo_ta">Gợi ý quà biếu từ sản phẩm của trại. Hỏi gói quà và số lượng qua Zalo.</p>
   <div class="gifts" id="gifts"></div>
-  <a class="btn pri" data-zalo target="_blank" rel="noopener" style="margin-top:20px">Hỏi về quà tặng qua Zalo</a>
+  <a class="btn pri" data-zalo target="_blank" rel="noopener" style="margin-top:20px" data-t="qt_nut">Hỏi về quà tặng qua Zalo</a>
 </div></section>
 
 <style>
@@ -195,10 +195,9 @@ select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:
 </style>
 <section id="gioi-thieu"><div class="wrap story">
   <div>
-    <h2>Về Trại Nấm Song Nhi</h2>
-    <p>Anh Lâm Thái Dương và chị Lê Hồ Thùy Linh về quê Tân Hồng, Đồng Tháp, bắt đầu trồng nấm rơm từ vài kệ trong nhà kính nhỏ.</p>
-    <p>Hai vợ chồng trồng nấm trong nhà, dùng rơm mua từ bà con trồng lúa, trong phòng kiểm soát nhiệt độ và độ ẩm. Đến năm 2023, trang trại có 48 phòng trồng trong khu nhà kiên cố 1.500 m².</p>
-    <div class="tl">
+    <h2 data-t="gt_tieu_de">Về Trại Nấm Song Nhi</h2>
+    <div id="storyP"><p>Anh Lâm Thái Dương và chị Lê Hồ Thùy Linh về quê Tân Hồng, Đồng Tháp, bắt đầu trồng nấm rơm từ vài kệ trong nhà kính nhỏ.</p><p>Hai vợ chồng trồng nấm trong nhà, dùng rơm mua từ bà con trồng lúa, trong phòng kiểm soát nhiệt độ và độ ẩm. Đến năm 2023, trang trại có 48 phòng trồng trong khu nhà kiên cố 1.500 m².</p></div>
+    <div class="tl" id="tl">
       <div><b>Khởi đầu</b><br>Vài kệ nấm trong nhà kính nhỏ ở ấp Công Tạo, Tân Hồng.</div>
       <div><b>2021</b><br>22 trại nấm, đầu ra ở TP.HCM và Campuchia.</div>
       <div><b>2023</b><br>48 phòng trồng trong nhà kiên cố 1.500 m².</div>
@@ -207,8 +206,8 @@ select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:
     </div>
   </div>
   <div>
-    <h3>Vòng tuần hoàn từ ruộng lúa</h3>
-    <div class="loop">
+    <h3 data-t="vong_tieu_de">Vòng tuần hoàn từ ruộng lúa</h3>
+    <div class="loop" id="loop">
       <div class="step"><i>1</i><div><b>Rơm rạ</b><span>Mua rơm của bà con trồng lúa thay vì để đốt ngoài đồng</span></div></div>
       <div class="step"><i>2</i><div><b>Trồng nấm trong nhà</b><span>Kiểm soát nhiệt độ, độ ẩm</span></div></div>
       <div class="step"><i>3</i><div><b>Thu hoạch và đóng gói</b><span>Nấm rơm tươi; sắp có nước mắm nấm chay</span></div></div>
@@ -228,8 +227,8 @@ select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:
 .gnav output{font-weight:700;min-width:60px}
 </style>
 <section id="hinh-anh"><div class="wrap">
-  <h2>Hình ảnh trang trại</h2><hr class="rule">
-  <p class="lead">Ảnh thật từ các phòng trồng, khâu chuẩn bị rơm và nấm thu hoạch tại trại.</p>
+  <h2 data-t="ha_tieu_de">Hình ảnh trang trại</h2><hr class="rule">
+  <p class="lead" data-t="ha_mo_ta">Ảnh thật từ các phòng trồng, khâu chuẩn bị rơm và nấm thu hoạch tại trại.</p>
   <div class="galw"><div class="gal" id="gal" tabindex="0" aria-label="Thư viện ảnh, dùng phím mũi tên để chuyển ảnh"></div></div>
   <div class="gnav"><button id="gPrev" aria-label="Ảnh trước">‹</button><output id="gCount" aria-live="polite">1/1</output><button id="gNext" aria-label="Ảnh sau">›</button></div>
 </div></section>
@@ -243,8 +242,8 @@ select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:
 .rv small{display:block;color:var(--mute);font-size:13px}
 </style>
 <section id="danh-gia" hidden><div class="wrap">
-  <span class="eyebrow">Khách hàng nói gì</span>
-  <h2>Cảm nhận của khách hàng</h2><hr class="rule">
+  <span class="eyebrow" data-t="dg_nho">Khách hàng nói gì</span>
+  <h2 data-t="dg_tieu_de">Cảm nhận của khách hàng</h2><hr class="rule">
   <div class="revs" id="revs"></div>
 </div></section>
 
@@ -263,8 +262,8 @@ select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:
 .nc .btn{margin-top:auto;align-self:flex-start;min-height:44px}
 </style>
 <section id="bao-chi"><div class="wrap">
-  <h2>Báo chí &amp; Truyền hình nói về chúng tôi</h2><hr class="rule">
-  <p class="lead">Mới nhất ở trên. Bấm vào thẻ để xem bài gốc hoặc video trên kênh chính thức.</p>
+  <h2 data-t="bc_tieu_de">Báo chí &amp; Truyền hình nói về chúng tôi</h2><hr class="rule">
+  <p class="lead" data-t="bc_mo_ta">Mới nhất ở trên. Bấm vào thẻ để xem bài gốc hoặc video trên kênh chính thức.</p>
   <div class="press" id="press"></div>
   <button class="btn ghost" id="morePress" style="margin-top:18px"></button>
 </div></section>
@@ -278,8 +277,8 @@ select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:
 .rec ol{padding-left:20px;margin:10px 0 0}
 </style>
 <section id="cong-thuc"><div class="wrap">
-  <h2>Công thức với nấm rơm</h2><hr class="rule">
-  <p class="lead">Vài món nhà làm dễ nấu với nấm rơm tươi.</p>
+  <h2 data-t="ct_tieu_de">Công thức với nấm rơm</h2><hr class="rule">
+  <p class="lead" data-t="ct_mo_ta">Vài món nhà làm dễ nấu với nấm rơm tươi.</p>
   <div class="rec" id="recipes"></div>
 </div></section>
 
@@ -293,9 +292,9 @@ select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:
 .howto span{color:var(--mute);font-size:15px}
 </style>
 <section id="dat-hang"><div class="wrap">
-  <h2>Cách đặt hàng</h2><hr class="rule">
-  <p class="lead">Không cần tạo tài khoản. Đơn chỉ được xác nhận khi trại trả lời bạn qua Zalo.</p>
-  <div class="howto">
+  <h2 data-t="dh_tieu_de">Cách đặt hàng</h2><hr class="rule">
+  <p class="lead" data-t="dh_mo_ta">Không cần tạo tài khoản. Đơn chỉ được xác nhận khi trại trả lời bạn qua Zalo.</p>
+  <div class="howto" id="howto">
     <div><i>1</i><b>Chọn sản phẩm</b><br><span>Chọn quy cách, số lượng, bấm Thêm vào giỏ.</span></div>
     <div><i>2</i><b>Điền thông tin</b><br><span>Họ tên, số điện thoại, địa chỉ nhận hàng.</span></div>
     <div><i>3</i><b>Gửi đơn qua Zalo</b><br><span>Đơn có mã riêng, được sao chép sẵn để dán vào Zalo.</span></div>
@@ -319,23 +318,23 @@ footer .copy{grid-column:1/-1;border-top:1px solid #ffffff22;padding-top:14px;fo
 </style>
 <section id="lien-he"><div class="wrap">
   <div>
-    <h2>Liên hệ đặt hàng</h2>
-    <p class="closing">Trại Nấm Song Nhi – Gửi vị tươi lành từ quê hương Tân Hồng, Đồng Tháp đến mọi nhà.</p>
+    <h2 data-t="lh_tieu_de">Liên hệ đặt hàng</h2>
+    <p class="closing" data-t="lh_khau_hieu">Trại Nấm Song Nhi – Gửi vị tươi lành từ quê hương Tân Hồng, Đồng Tháp đến mọi nhà.</p>
     <p><b>Địa chỉ trại:</b> <span data-c="dia_chi"></span></p>
     <p><b>Hotline / Zalo:</b> <span data-c="dien_thoai"></span></p>
     <p data-show="gio_hoat_dong"><b>Giờ hoạt động:</b> <span data-c="gio_hoat_dong"></span></p>
     <div class="cacts"><a class="btn pri" data-zalo target="_blank" rel="noopener">Nhắn Zalo</a><a class="btn ghost" style="color:#fff;border-color:#ffffff66" data-tel>Gọi điện</a></div>
   </div>
   <div>
-    <h3>Giao nhận</h3>
-    <p>Nấm rơm tươi có hạn dùng ngắn, nên trại xác nhận thời gian và cách giao qua Zalo trước khi gửi.</p>
-    <p>Phí giao hàng và chính sách đổi trả đang được trại cập nhật; trại báo cụ thể khi xác nhận đơn.</p>
+    <h3 data-t="gn_tieu_de">Giao nhận</h3>
+    <p data-t="gn_doan1">Nấm rơm tươi có hạn dùng ngắn, nên trại xác nhận thời gian và cách giao qua Zalo trước khi gửi.</p>
+    <p data-t="gn_doan2">Phí giao hàng và chính sách đổi trả đang được trại cập nhật; trại báo cụ thể khi xác nhận đơn.</p>
   </div>
 </div></section>
 <footer><div class="wrap">
-  <div><h3>Trại Nấm Song Nhi</h3><p>Nấm rơm trồng trong nhà tại Tân Hồng, Đồng Tháp.</p><p><span data-c="dien_thoai"></span> · <span data-c="dia_chi"></span></p></div>
+  <div><h3>Trại Nấm Song Nhi</h3><p data-t="ft_mo_ta">Nấm rơm trồng trong nhà tại Tân Hồng, Đồng Tháp.</p><p><span data-c="dien_thoai"></span> · <span data-c="dia_chi"></span></p></div>
   <div><h3>Trang</h3><ul><li><a href="#san-pham">Sản phẩm</a></li><li><a href="#gioi-thieu">Về Song Nhi</a></li><li><a href="#bao-chi">Báo chí</a></li><li><a href="#dat-hang">Cách đặt hàng</a></li></ul></div>
-  <div><h3>Chính sách</h3><ul><li>Giao hàng: đang cập nhật</li><li>Thanh toán: COD, chuyển khoản</li><li>Đổi trả: đang cập nhật</li><li>Bảo mật: thông tin đơn chỉ dùng để giao hàng</li></ul></div>
+  <div><h3>Chính sách</h3><ul id="pol"><li>Giao hàng: đang cập nhật</li><li>Thanh toán: COD, chuyển khoản</li><li>Đổi trả: đang cập nhật</li><li>Bảo mật: thông tin đơn chỉ dùng để giao hàng</li></ul></div>
   <div class="copy">© <span id="yr"></span> Trại Nấm Song Nhi</div>
 </div></footer>
 
@@ -421,7 +420,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=n=>Number(n).toLocaleString("vi-VN")+" ₫";
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const pic=(src,alt,cls="")=>{if(!src)return"";const w=/\.jpg$/i.test(src)?`<source srcset="${esc(src.replace(/\.jpg$/i,".webp"))}" type="image/webp">`:"";return`<picture>${w}<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async"${cls?` class="${cls}"`:""}></picture>`};
+const pic=(src,alt,cls="")=>{if(!src)return"";const w=/\.jpg$/i.test(src)&&!/\/up\//.test(src)?`<source srcset="${esc(src.replace(/\.jpg$/i,".webp"))}" type="image/webp">`:"";return`<picture>${w}<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async"${cls?` class="${cls}"`:""}></picture>`};
 let toastT;const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),2200)};
 $("#yr").textContent=new Date().getFullYear();
 
@@ -450,7 +449,9 @@ const art=p=>ART[p.bieu_tuong]||ART.fresh;
 const cover=p=>p.anh&&p.anh.length?pic(p.anh[0],p.ten)+(p.ghi_chu_anh?`<span class="inote">${esc(p.ghi_chu_anh)}</span>`:""):art(p);
 
 async function load(){
- try{const r=await fetch("data.json",{cache:"no-cache"});if(!r.ok)throw 0;D=await r.json()}
+ let pv=null;if(/[?&]xem-truoc/.test(location.search)){try{pv=JSON.parse(localStorage.getItem("sn_preview")||"null")}catch(e){}}
+ if(pv){D=pv;document.body.insertAdjacentHTML("afterbegin",'<div style="position:sticky;top:0;z-index:60;background:#c9a24a;color:#1b1500;text-align:center;font-weight:700;padding:6px">Bản xem trước, chưa lưu lên web</div>')}
+ else try{const r=await fetch("data.json",{cache:"no-cache"});if(!r.ok)throw 0;D=await r.json()}
  catch(e){$("#plist").innerHTML=`<div class="state" style="grid-column:1/-1">Chưa tải được danh sách sản phẩm. <button class="btn ghost" id="retry">Thử lại</button></div>`;$("#retry").onclick=load;return}
  P=D.san_pham||[];ST=D.trang_thai||{};
  const c=D.lien_he||{};
@@ -458,10 +459,23 @@ async function load(){
  $$("[data-show]").forEach(el=>{el.hidden=!c[el.dataset.show]});
  const zl=c.zalo?`https://zalo.me/${String(c.zalo).replace(/\D/g,"")}`:"#lien-he",tel=c.dien_thoai?`tel:${String(c.dien_thoai).replace(/\s/g,"")}`:"#lien-he";
  $$("[data-zalo]").forEach(a=>a.href=zl);$$("[data-tel]").forEach(a=>a.href=tel);
- drawCats();drawP();drawStrip();drawN();drawR();drawG();drawGift();drawRev();schema();save();
+ try{drawPage()}catch(e){}drawCats();drawP();drawStrip();drawN();drawR();drawG();drawGift();drawRev();schema();save();
  const h=location.hash;if(h.startsWith("#sp-"))openP(h.slice(4),true);
 }
 
+
+function drawPage(){const V=D.van_ban||{},T=D.trang||{};
+ $$("[data-t]").forEach(el=>{const v=V[el.dataset.t];if(typeof v==="string"&&v.trim())el.textContent=v});
+ if(T.anh_bia&&T.anh_bia!=="img/hero.jpg"){const hp=$("#heroPic");hp.innerHTML=`<img src="${esc(T.anh_bia)}" alt="Trại Nấm Song Nhi" fetchpriority="high">`}
+ if(T.logo&&T.logo!=="img/logo.png")$("#logoImg").src=T.logo;
+ const L=(a)=>Array.isArray(a)&&a.length;
+ if(L(T.doc_dao))$("#feat").innerHTML=T.doc_dao.map((f,i)=>`<article class="ft">${f.anh?pic(f.anh,f.tieu_de||""):""}<div><b>${String(i+1).padStart(2,"0")}</b><h3>${esc(f.tieu_de)}</h3><p>${esc(f.mo_ta)}</p></div></article>`).join("");
+ if(L(T.gioi_thieu))$("#storyP").innerHTML=T.gioi_thieu.map(p=>`<p>${esc(p)}</p>`).join("");
+ if(Array.isArray(T.moc_thoi_gian))$("#tl").innerHTML=T.moc_thoi_gian.map(m=>`<div><b>${esc(m.moc)}</b><br>${esc(m.noi_dung)}</div>`).join("");
+ if(L(T.vong_tuan_hoan))$("#loop").innerHTML=T.vong_tuan_hoan.map((m,i)=>`<div class="step"><i>${i+1}</i><div><b>${esc(m.tieu_de)}</b><span>${esc(m.mo_ta)}</span></div></div>`).join("");
+ if(L(T.cach_dat_hang))$("#howto").innerHTML=T.cach_dat_hang.map((m,i)=>`<div><i>${i+1}</i><b>${esc(m.tieu_de)}</b><br><span>${esc(m.mo_ta)}</span></div>`).join("");
+ if(L(T.chinh_sach))$("#pol").innerHTML=T.chinh_sach.map(p=>`<li>${esc(p)}</li>`).join("");
+}
 function drawCats(){const cats=["Tất cả",...new Set(P.map(p=>p.nhom))];$("#cats").innerHTML=cats.map(c=>`<button aria-pressed="${c===cur}" data-cat="${esc(c)}">${esc(c)}</button>`).join("")}
 function drawP(){let L=P.filter(p=>cur==="Tất cả"||p.nhom===cur);
  if(sortBy)L=[...L].sort((a,b)=>{const x=minPrice(a),y=minPrice(b);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return sortBy==="asc"?x-y:y-x});

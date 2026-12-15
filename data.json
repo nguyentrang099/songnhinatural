@@ -1,5 +1,131 @@
 {
- "_huong_dan": "File cấu hình website Trại Nấm Song Nhi. Sửa nội dung trong file này, không cần sửa index.html. Giá ghi số nguyên VND (ví dụ 60000), để null nếu chưa có giá. Trạng thái sản phẩm dùng một trong các mã ở mục 'trang_thai'.",
+ "_huong_dan": "File nội dung website Trại Nấm Song Nhi. Nên sửa bằng trang quản trị: songnhinatural.com/admin. Giá ghi số nguyên VND (ví dụ 60000), để null nếu chưa có giá.",
+ "van_ban": {
+  "hero_nho": "Nấm rơm quê Tân Hồng, Đồng Tháp",
+  "hero_tieu_de": "Trại Nấm Song Nhi – Tươi ngon từ tâm, an lành cho mỗi bữa cơm",
+  "hero_mo_ta": "Từ những cọng rơm quê được chọn lọc, Trại Nấm Song Nhi chăm chút từng mẻ nấm trong môi trường trồng được kiểm soát nhiệt độ và độ ẩm. Nấm được thu hoạch khi vừa đạt độ tươi ngon, giữ trọn hương vị tự nhiên, mang đến nguồn thực phẩm gần gũi cho bữa cơm gia đình.",
+  "docdao_nho": "Vì sao chọn Song Nhi",
+  "docdao_tieu_de": "Nét độc đáo",
+  "strip_nhan": "Được giới thiệu trên",
+  "sp_tieu_de": "Sản phẩm",
+  "sp_mo_ta": "Chọn sản phẩm và thêm vào giỏ. Trại xác nhận đơn, giá và phí giao qua Zalo.",
+  "qt_nho": "Quà quê Đồng Tháp",
+  "qt_tieu_de": "Món quà từ trang trại",
+  "qt_mo_ta": "Gợi ý quà biếu từ sản phẩm của trại. Hỏi gói quà và số lượng qua Zalo.",
+  "qt_nut": "Hỏi về quà tặng qua Zalo",
+  "gt_tieu_de": "Về Trại Nấm Song Nhi",
+  "vong_tieu_de": "Vòng tuần hoàn từ ruộng lúa",
+  "ha_tieu_de": "Hình ảnh trang trại",
+  "ha_mo_ta": "Ảnh thật từ các phòng trồng, khâu chuẩn bị rơm và nấm thu hoạch tại trại.",
+  "dg_nho": "Khách hàng nói gì",
+  "dg_tieu_de": "Cảm nhận của khách hàng",
+  "bc_tieu_de": "Báo chí & Truyền hình nói về chúng tôi",
+  "bc_mo_ta": "Mới nhất ở trên. Bấm vào thẻ để xem bài gốc hoặc video trên kênh chính thức.",
+  "ct_tieu_de": "Công thức với nấm rơm",
+  "ct_mo_ta": "Vài món nhà làm dễ nấu với nấm rơm tươi.",
+  "dh_tieu_de": "Cách đặt hàng",
+  "dh_mo_ta": "Không cần tạo tài khoản. Đơn chỉ được xác nhận khi trại trả lời bạn qua Zalo.",
+  "lh_tieu_de": "Liên hệ đặt hàng",
+  "lh_khau_hieu": "Trại Nấm Song Nhi – Gửi vị tươi lành từ quê hương Tân Hồng, Đồng Tháp đến mọi nhà.",
+  "gn_tieu_de": "Giao nhận",
+  "gn_doan1": "Nấm rơm tươi có hạn dùng ngắn, nên trại xác nhận thời gian và cách giao qua Zalo trước khi gửi.",
+  "gn_doan2": "Phí giao hàng và chính sách đổi trả đang được trại cập nhật; trại báo cụ thể khi xác nhận đơn.",
+  "ft_mo_ta": "Nấm rơm trồng trong nhà tại Tân Hồng, Đồng Tháp."
+ },
+ "trang": {
+  "logo": "img/logo.png",
+  "anh_bia": "img/hero.jpg",
+  "doc_dao": [
+   {
+    "tieu_de": "Rơm quê chọn lọc",
+    "mo_ta": "Rơm mua từ bà con trồng lúa địa phương, thay vì để đốt ngoài đồng.",
+    "anh": "img/rom.jpg"
+   },
+   {
+    "tieu_de": "Trồng trong nhà",
+    "mo_ta": "Phòng trồng kiểm soát nhiệt độ và độ ẩm; 48 phòng trên 1.500 m² (Dân trí, 2023).",
+    "anh": "img/harvest1.jpg"
+   },
+   {
+    "tieu_de": "Vòng tuần hoàn khép kín",
+    "mo_ta": "Rơm sau trồng nấm được ủ thành Phân rơm SN, trở lại với cây trồng.",
+    "anh": "img/phanrom.jpg"
+   },
+   {
+    "tieu_de": "OCOP 3 sao",
+    "mo_ta": "Sản phẩm nấm rơm đạt OCOP 3 sao, theo báo Quân đội Nhân dân (2026).",
+    "anh": "img/fb_bup.jpg"
+   }
+  ],
+  "gioi_thieu": [
+   "Anh Lâm Thái Dương và chị Lê Hồ Thùy Linh về quê Tân Hồng, Đồng Tháp, bắt đầu trồng nấm rơm từ vài kệ trong nhà kính nhỏ.",
+   "Hai vợ chồng trồng nấm trong nhà, dùng rơm mua từ bà con trồng lúa, trong phòng kiểm soát nhiệt độ và độ ẩm. Đến năm 2023, trang trại có 48 phòng trồng trong khu nhà kiên cố 1.500 m²."
+  ],
+  "moc_thoi_gian": [
+   {
+    "moc": "Khởi đầu",
+    "noi_dung": "Vài kệ nấm trong nhà kính nhỏ ở ấp Công Tạo, Tân Hồng."
+   },
+   {
+    "moc": "2021",
+    "noi_dung": "22 trại nấm, đầu ra ở TP.HCM và Campuchia."
+   },
+   {
+    "moc": "2023",
+    "noi_dung": "48 phòng trồng trong nhà kiên cố 1.500 m²."
+   },
+   {
+    "moc": "2024",
+    "noi_dung": "Nghiên cứu nước mắm nấm rơm chay."
+   },
+   {
+    "moc": "2026",
+    "noi_dung": "Sản phẩm nấm rơm đạt OCOP 3 sao (theo báo Quân đội Nhân dân)."
+   }
+  ],
+  "vong_tuan_hoan": [
+   {
+    "tieu_de": "Rơm rạ",
+    "mo_ta": "Mua rơm của bà con trồng lúa thay vì để đốt ngoài đồng"
+   },
+   {
+    "tieu_de": "Trồng nấm trong nhà",
+    "mo_ta": "Kiểm soát nhiệt độ, độ ẩm"
+   },
+   {
+    "tieu_de": "Thu hoạch và đóng gói",
+    "mo_ta": "Nấm rơm tươi; sắp có nước mắm nấm chay"
+   },
+   {
+    "tieu_de": "Phân rơm về ruộng",
+    "mo_ta": "Rơm sau trồng nấm ủ thành Phân rơm SN"
+   }
+  ],
+  "cach_dat_hang": [
+   {
+    "tieu_de": "Chọn sản phẩm",
+    "mo_ta": "Chọn quy cách, số lượng, bấm Thêm vào giỏ."
+   },
+   {
+    "tieu_de": "Điền thông tin",
+    "mo_ta": "Họ tên, số điện thoại, địa chỉ nhận hàng."
+   },
+   {
+    "tieu_de": "Gửi đơn qua Zalo",
+    "mo_ta": "Đơn có mã riêng, được sao chép sẵn để dán vào Zalo."
+   },
+   {
+    "tieu_de": "Trại xác nhận",
+    "mo_ta": "Trại báo giá, phí giao và thời gian giao."
+   }
+  ],
+  "chinh_sach": [
+   "Giao hàng: đang cập nhật",
+   "Thanh toán: COD, chuyển khoản",
+   "Đổi trả: đang cập nhật",
+   "Bảo mật: thông tin đơn chỉ dùng để giao hàng"
+  ]
+ },
  "lien_he": {
   "ten": "Trại Nấm Song Nhi",
   "dien_thoai": "0988 859 516",
