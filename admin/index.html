@@ -9,6 +9,7 @@
 <style>
 :root{--green:#183d27;--gold:#c9a24a;--goldsoft:#f6efdc;--ink:#1d2a21;--mute:#5d6b61;--line:#dfe5df;--soft:#f4f7f3;--card:#fff;--red:#b3261e;--ok:#1f7a3d}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--soft)}
 button,input,select,textarea{font:inherit;color:inherit}
 h1,h2,h3{line-height:1.25;margin:0 0 .5em}
@@ -20,6 +21,9 @@ h1,h2,h3{line-height:1.25;margin:0 0 .5em}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .top{position:sticky;top:0;z-index:20;background:var(--green);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 16px;flex-wrap:wrap}
 .top b{font-size:17px;margin-right:auto}
+#who{font-size:14px;color:#dfe9e2}
+.linkbtn{display:block;margin:14px auto 0;border:0;background:none;color:var(--green);text-decoration:underline;cursor:pointer;font-weight:600}
+.acct{white-space:pre-wrap;background:var(--soft);border:1px dashed var(--gold);border-radius:12px;padding:12px;font-family:ui-monospace,Menlo,monospace;font-size:14px;margin:10px 0}
 .top .btn{border-color:#ffffff66;background:transparent;color:#fff}
 .top .btn.gold{background:var(--gold);border-color:var(--gold);color:#1b1500}
 #dirty{font-size:14px;color:#f3e2b0}
@@ -99,6 +103,7 @@ table.grid{border-collapse:collapse;width:100%;font-size:14px}
 .grid .empty{padding:18px;color:var(--mute);text-align:center}
 .grid.rep td{padding:8px}
 .grid.rep td:not(:first-child),.grid.rep th:not(:first-child){text-align:right}
+.grid.acc td,.grid.acc th{text-align:left!important}
 .grid tr.cur td{background:var(--goldsoft)}.grid tr.tot td{font-weight:800;border-top:2px solid var(--green)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
 .kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}.kpi small{display:block;color:var(--mute);font-weight:700}.kpi b{font-size:26px;color:var(--green)}.kpi span{margin-left:4px;color:var(--mute)}
@@ -109,12 +114,20 @@ table.grid{border-collapse:collapse;width:100%;font-size:14px}
 <div id="loginV" class="login" hidden>
   <img src="../img/logo.png" alt="Trại Nấm Song Nhi">
   <h1 style="font-size:24px;margin-top:10px">Quản trị website</h1>
-  <p>Dán <b>mã truy cập GitHub</b> của tài khoản quản lý web để đăng nhập.</p>
-  <div class="f"><label for="tok">Mã truy cập</label><input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_..."></div>
+  <div id="pwBox">
+    <p>Đăng nhập bằng tài khoản chủ trại cấp cho bạn.</p>
+    <div class="f"><label for="lu">Tên đăng nhập</label><input id="lu" type="text" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
+    <div class="f"><label for="lp">Mật khẩu</label><input id="lp" type="password" autocomplete="current-password"></div>
+  </div>
+  <div id="tokBox" hidden>
+    <p>Chủ trang: dán <b>mã truy cập GitHub</b> để đăng nhập.</p>
+    <div class="f"><label for="tok">Mã truy cập</label><input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_..."></div>
+  </div>
   <label class="chk" style="font-weight:600;margin-bottom:14px"><input type="checkbox" id="remember"> Ghi nhớ trên máy này (chỉ dùng máy riêng)</label>
-  <div class="err" id="lerr"></div>
+  <div class="err" id="lerr" aria-live="polite"></div>
   <button class="btn pri" id="loginBtn" style="width:100%">Đăng nhập</button>
-  <details style="margin-top:18px"><summary style="cursor:pointer;font-weight:700">Chưa có mã? Cách tạo</summary>
+  <button class="linkbtn" id="modeBtn">Chủ trang: đăng nhập bằng mã GitHub</button>
+  <details id="tokHelp" hidden style="margin-top:14px"><summary style="cursor:pointer;font-weight:700">Chưa có mã? Cách tạo</summary>
   <ol>
     <li>Đăng nhập GitHub, mở <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">trang tạo mã mới</a>.</li>
     <li>Token name: <i>Quản trị web Song Nhi</i>. Expiration: chọn thời hạn (ví dụ 1 năm).</li>
@@ -127,8 +140,8 @@ table.grid{border-collapse:collapse;width:100%;font-size:14px}
 <div id="appV" hidden>
   <div class="top">
     <b>Quản trị · Trại Nấm Song Nhi</b>
-    <span id="dirty" aria-live="polite"></span>
-    <button class="btn sm" id="previewBtn">Xem trước</button>
+    <span id="who"></span><span id="dirty" aria-live="polite"></span>
+    <button class="btn sm" id="previewBtn" data-web>Xem trước</button>
     <button class="btn sm" id="reloadBtn">Bỏ thay đổi</button>
     <a class="btn sm" href="../" target="_blank" rel="noopener">Mở web</a>
     <button class="btn sm gold" id="saveBtn">Lưu thay đổi</button>
@@ -172,21 +185,54 @@ const b64ToUtf8=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g
 const blobToB64=blob=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(",")[1]);fr.onerror=rej;fr.readAsDataURL(blob)});
 
 /* ---------- login ---------- */
-function getStored(){try{return localStorage.getItem("sn_admin_tok")||sessionStorage.getItem("sn_admin_tok")||""}catch(e){return""}}
-function store(t,rem){try{sessionStorage.setItem("sn_admin_tok",t);if(rem)localStorage.setItem("sn_admin_tok",t)}catch(e){}}
+const OWNERWHO={ten:"Chủ trang",u:"",vai_tro:"chu"};let WHO=OWNERWHO,loginMode="pw";
+const ROLES={quan_ly:"Quản lý (website + sản xuất)",san_xuat:"Chỉ nhập sổ sản xuất"};
+function getStored(){try{const v=localStorage.getItem("sn_admin_tok")||sessionStorage.getItem("sn_admin_tok")||"";if(!v)return null;if(v[0]!=="{")return{t:v,who:OWNERWHO};return JSON.parse(v)}catch(e){return null}}
+function store(t,who,rem){const v=JSON.stringify({t,who});try{sessionStorage.setItem("sn_admin_tok",v);if(rem)localStorage.setItem("sn_admin_tok",v)}catch(e){}}
 function clearTok(){try{localStorage.removeItem("sn_admin_tok");sessionStorage.removeItem("sn_admin_tok")}catch(e){}}
-async function tryLogin(t,rem,silent){
-  TOKEN=t.trim();if(!TOKEN){$("#lerr").textContent="Chị dán mã truy cập vào ô trên.";return}
-  $("#loginBtn").disabled=true;$("#lerr").textContent="";
-  try{await loadAll();store(TOKEN,rem);showApp()}
-  catch(e){TOKEN="";if(!silent)$("#lerr").textContent=e.status===401?"Mã không đúng hoặc đã hết hạn.":e.status===404?"Mã này chưa được cấp quyền vào kho songnhinatural.":"Không kết nối được GitHub: "+e.message;else clearTok();showLogin()}
+async function tryLogin(t,rem,silent,who=OWNERWHO){
+  TOKEN=String(t||"").trim();if(!TOKEN){$("#lerr").textContent="Chị dán mã truy cập vào ô trên.";return}
+  WHO=who;$("#loginBtn").disabled=true;$("#lerr").textContent="Đang đăng nhập…";
+  try{await loadAll();store(TOKEN,WHO,rem);$("#lerr").textContent="";showApp()}
+  catch(e){TOKEN="";const acc=WHO.vai_tro!=="chu";WHO=OWNERWHO;
+    if(!silent)$("#lerr").textContent=acc?(e.status===401||e.status===404||e.status===403?"Tài khoản tạm thời không dùng được (mã GitHub của chủ trang đã hết hạn hoặc bị thu hồi). Hãy báo chủ trại.":"Không kết nối được: "+e.message):e.status===401?"Mã không đúng hoặc đã hết hạn.":e.status===404?"Mã này chưa được cấp quyền vào kho songnhinatural.":"Không kết nối được GitHub: "+e.message;
+    else{clearTok();$("#lerr").textContent=""}showLogin()}
   finally{$("#loginBtn").disabled=false}
 }
-function showLogin(){$("#loginV").hidden=false;$("#appV").hidden=true;$("#tok").focus()}
-function showApp(){$("#loginV").hidden=true;$("#appV").hidden=false;drawSide();drawMain()}
-$("#loginBtn").onclick=()=>tryLogin($("#tok").value,$("#remember").checked);
-$("#tok").addEventListener("keydown",e=>{if(e.key==="Enter")$("#loginBtn").click()});
-$("#logoutBtn").onclick=()=>{if(dirty&&!confirm("Có thay đổi chưa lưu. Vẫn đăng xuất?"))return;clearTok();TOKEN="";D=null;setDirty(false);$("#tok").value="";showLogin()};
+/* mật khẩu: mã GitHub được mã hóa bằng khóa sinh từ mật khẩu (PBKDF2 + AES-GCM) */
+const te=new TextEncoder(),td=new TextDecoder();
+const b64e=u=>{const a=new Uint8Array(u);let r="";for(const x of a)r+=String.fromCharCode(x);return btoa(r)};
+const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function kdf(pw,salt,iter){const k=await crypto.subtle.importKey("raw",te.encode(pw),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:iter,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+async function seal(tok,pw,u){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),iter=600000;const key=await kdf(pw,salt,iter);const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:te.encode(u)},key,te.encode(tok));return{salt:b64e(salt),iv:b64e(iv),iter,ct:b64e(ct)}}
+async function unseal(a,pw){const key=await kdf(pw,b64d(a.salt),a.iter);return td.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(a.iv),additionalData:te.encode(a.u)},key,b64d(a.ct)))}
+async function fetchAccList(fresh){
+  const urls=["tai_khoan.json?t="+Date.now(),RAW("admin/tai_khoan.json")+"?t="+Date.now()];const out=[];
+  for(const u of urls){try{const r=await fetch(u,{cache:"no-store"});if(r.ok)out.push(await r.json())}catch(e){}}
+  return out;
+}
+async function pwLogin(){
+  const u=$("#lu").value.trim().toLowerCase(),p=$("#lp").value;
+  if(!u||!p){$("#lerr").textContent="Nhập tên đăng nhập và mật khẩu.";return}
+  if(!window.crypto||!crypto.subtle){$("#lerr").textContent="Hãy mở trang bằng địa chỉ https://songnhinatural.com/admin/";return}
+  $("#loginBtn").disabled=true;$("#lerr").textContent="Đang kiểm tra…";
+  const lists=await fetchAccList();let tok=null,acc=null;
+  for(const L of lists){const a=(L.users||[]).find(x=>x.u===u);if(!a)continue;try{tok=await unseal(a,p);acc=a;break}catch(e){}}
+  $("#loginBtn").disabled=false;
+  if(!tok){$("#lerr").textContent=lists.length?"Tên đăng nhập hoặc mật khẩu không đúng.":"Không tải được danh sách tài khoản, thử lại sau.";return}
+  $("#lp").value="";
+  await tryLogin(tok,$("#remember").checked,false,{ten:acc.ten,u:acc.u,vai_tro:acc.vai_tro});
+}
+function setMode(m,keep){loginMode=m;$("#pwBox").hidden=m!=="pw";$("#tokBox").hidden=m==="pw";$("#tokHelp").hidden=m==="pw";$("#modeBtn").textContent=m==="pw"?"Chủ trang: đăng nhập bằng mã GitHub":"Đăng nhập bằng tên và mật khẩu";if(!keep)$("#lerr").textContent="";(m==="pw"?$("#lu"):$("#tok")).focus()}
+$("#modeBtn").onclick=()=>setMode(loginMode==="pw"?"tok":"pw");
+function showLogin(){$("#loginV").hidden=false;$("#appV").hidden=true;setMode(loginMode,true)}
+const allowed=k=>WHO.vai_tro==="chu"||(WHO.vai_tro==="quan_ly"&&k!=="tai_khoan")||(WHO.vai_tro==="san_xuat"&&k.startsWith("sx_"));
+function showApp(){$("#loginV").hidden=true;$("#appV").hidden=false;
+  $("#who").textContent="👤 "+WHO.ten;document.querySelectorAll("[data-web]").forEach(b=>b.hidden=WHO.vai_tro==="san_xuat");
+  if(!allowed(tab))tab=SECTIONS.find(x=>allowed(x[0]))[0];drawSide();drawMain()}
+$("#loginBtn").onclick=()=>loginMode==="pw"?pwLogin():tryLogin($("#tok").value,$("#remember").checked);
+["#tok","#lu","#lp"].forEach(q=>$(q).addEventListener("keydown",e=>{if(e.key==="Enter")$("#loginBtn").click()}));
+$("#logoutBtn").onclick=()=>{if(dirty&&!confirm("Có thay đổi chưa lưu. Vẫn đăng xuất?"))return;clearTok();TOKEN="";D=null;WHO=OWNERWHO;setDirty(false);$("#tok").value="";showLogin()};
 
 /* ---------- load / save ---------- */
 async function loadAll(){
@@ -195,7 +241,7 @@ async function loadAll(){
   D.van_ban=D.van_ban||{};D.trang=D.trang||{};
   try{const t=await gh(`/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`);
     IMGS=t.tree.filter(x=>x.type==="blob"&&/^img\/.+\.(jpe?g|png|svg|gif)$/i.test(x.path)&&!/(favicon|apple-touch|og\.jpg)/.test(x.path)).map(x=>x.path)}catch(e){IMGS=[]}
-  pending={};await loadSX();setDirty(false);
+  pending={};await loadSX();if(WHO.vai_tro==="chu")await loadAcc();setDirty(false);
 }
 $("#reloadBtn").onclick=async()=>{if(dirty&&!confirm("Bỏ hết các thay đổi chưa lưu?"))return;busy(true,"Đang tải…");try{await loadAll();drawMain();toast("Đã tải lại nội dung đang có trên web")}catch(e){toast("Lỗi: "+e.message,"err")}busy(false)};
 
@@ -225,7 +271,7 @@ async function saveWeb(){
     const db=await gh(`/repos/${OWNER}/${REPO}/git/blobs`,{method:"POST",body:JSON.stringify({content:json,encoding:"utf-8"})});
     tree.push({path:"data.json",mode:"100644",type:"blob",sha:db.sha});
     const nt=await gh(`/repos/${OWNER}/${REPO}/git/trees`,{method:"POST",body:JSON.stringify({base_tree:cm.tree.sha,tree})});
-    const nc=await gh(`/repos/${OWNER}/${REPO}/git/commits`,{method:"POST",body:JSON.stringify({message:"Cập nhật nội dung từ trang quản trị",tree:nt.sha,parents:[head]})});
+    const nc=await gh(`/repos/${OWNER}/${REPO}/git/commits`,{method:"POST",body:JSON.stringify({message:"Cập nhật nội dung từ trang quản trị – "+WHO.ten,tree:nt.sha,parents:[head]})});
     await gh(`/repos/${OWNER}/${REPO}/git/refs/heads/${BRANCH}`,{method:"PATCH",body:JSON.stringify({sha:nc.sha})});
     dataSha=db.sha;for(const t of tree)if(t.path!=="data.json"&&!IMGS.includes(t.path))IMGS.unshift(t.path);
     for(const p of Object.keys(pending))if(tree.some(t=>t.path===p))delete pending[p];
@@ -309,7 +355,8 @@ const S={
 };
 const SECTIONS=[
  ["van_ban","Chữ trên trang"],["trang","Ảnh & nội dung trang chủ"],["lien_he","Liên hệ & thanh toán"],["san_pham","Sản phẩm"],["qua_tang","Quà tặng"],["hinh_anh","Thư viện ảnh"],["bao_chi","Báo chí"],["cong_thuc","Công thức"],["danh_gia","Đánh giá khách hàng"],
- ["sx_tong","Tổng quan sản xuất"],["sx_me","Mẻ trồng"],["sx_thu","Thu hoạch"],["sx_vt","Vật tư"],["sx_nk","Nhật ký chăm sóc"]];
+ ["sx_tong","Tổng quan sản xuất"],["sx_me","Mẻ trồng"],["sx_thu","Thu hoạch"],["sx_vt","Vật tư"],["sx_nk","Nhật ký chăm sóc"],
+ ["tai_khoan","Tài khoản người dùng"]];
 const INTRO={
  van_ban:"Các tiêu đề và đoạn chữ cố định trên trang. Để trống ô nào thì web dùng chữ mặc định.",
  trang:"Logo, ảnh bìa lớn, các ô Nét độc đáo, câu chuyện, mốc thời gian, vòng tuần hoàn, các bước đặt hàng và chính sách ở chân trang.",
@@ -318,6 +365,7 @@ const INTRO={
  qua_tang:"Các gợi ý quà tặng trên nền xanh.",hinh_anh:"Ảnh trong thư viện “Hình ảnh trang trại”, theo đúng thứ tự.",
  bao_chi:"Bài báo, phóng sự. Web tự xếp bài mới nhất lên đầu theo ngày đăng.",cong_thuc:"Các món ăn gợi ý với nấm rơm.",
  danh_gia:"Mục này tự hiện trên web khi có ít nhất 1 ý kiến.",
+ tai_khoan:"Tạo tài khoản cho người khác đăng nhập trang quản trị bằng tên và mật khẩu riêng.",
  sx_tong:"Tự tính từ các sổ bên dưới. Số liệu sản xuất lưu ở kho riêng tư, khách vào web không thấy.",
  sx_me:"Mỗi mẻ một dòng, đặt Mã mẻ riêng (ví dụ P05-2612). Tổng thu và năng suất tự tính từ sổ Thu hoạch.",
  sx_thu:"Mỗi lần hái một dòng. Ghi đúng Mã mẻ để số kg được cộng vào mẻ đó.",
@@ -395,7 +443,7 @@ function list(arr,f,open){
 function grp(title,nodes){const g=el(`<section class="grp"><h3>${esc(title)}</h3></section>`);nodes.forEach(n=>g.append(n));return g}
 
 /* ---------- views ---------- */
-function drawSide(){$("#side").innerHTML='<div class="sidehd">Website</div>'+SECTIONS.map(([k,l])=>(k==="sx_tong"?'<div class="sidehd">Sản xuất (riêng tư)</div>':"")+`<button data-k="${k}" aria-current="${k===tab}">${esc(l)}</button>`).join("")}
+function drawSide(){const H={van_ban:"Website",sx_tong:"Sản xuất (riêng tư)",tai_khoan:"Hệ thống"};$("#side").innerHTML=SECTIONS.filter(x=>allowed(x[0])).map(([k,l])=>(H[k]?`<div class="sidehd">${H[k]}</div>`:"")+`<button data-k="${k}" aria-current="${k===tab}">${esc(l)}</button>`).join("")}
 $("#side").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;tab=b.dataset.k;drawSide();drawMain();window.scrollTo(0,0)};
 function drawMain(){
   const m=$("#main");m.innerHTML=`<h2>${esc(SECTIONS.find(s=>s[0]===tab)[1])}</h2><p class="intro">${esc(INTRO[tab]||"")}</p>`;
@@ -414,6 +462,7 @@ function drawMain(){
     m.append(grp("Hình thức thanh toán",[field(D,{k:"thanh_toan",l:"",t:"list",title:"ten",of:[{k:"ten",l:"Tên hiển thị"},{k:"ma",l:"Mã",h:"CK là chuyển khoản, COD là trả khi nhận hàng"}],neu:()=>({ma:"",ten:""})})]));
   }
   else if(tab.startsWith("sx_"))drawSX(m);
+  else if(tab==="tai_khoan")drawAcc(m);
   else{const f=S[tab];if(tab==="danh_gia")m.append(el(`<div class="warn">Chỉ đăng ý kiến thật của khách, khi khách đồng ý.</div>`));m.append(list(D[tab]=D[tab]||[],f))}
 }
 
@@ -430,7 +479,7 @@ async function loadSX(){
 async function saveSX(){
   if(!SX)return false;busy(true,"Đang lưu sổ sản xuất…");
   try{
-    const body={message:"Cập nhật sổ sản xuất",content:utf8ToB64(JSON.stringify(SX,null,1)+"\n")};if(sxSha)body.sha=sxSha;
+    const body={message:"Cập nhật sổ sản xuất – "+WHO.ten,content:utf8ToB64(JSON.stringify(SX,null,1)+"\n")};if(sxSha)body.sha=sxSha;
     const r=await gh(`/repos/${OWNER}/${SXREPO}/contents/${SXFILE}`,{method:"PUT",body:JSON.stringify(body)});
     sxSha=r.content.sha;sxDirty=false;refreshDirty();busy(false);toast("Đã lưu sổ sản xuất.","ok");return true;
   }catch(e){busy(false);toast(e.status===409||e.status===422?"Sổ sản xuất vừa được sửa ở máy khác. Chị chép lại phần vừa nhập, bấm Bỏ thay đổi để tải bản mới rồi nhập lại.":e.status===401?"Mã truy cập hết hạn, chị đăng nhập lại.":e.status===403||e.status===404?"Mã truy cập chưa có quyền ghi vào kho songnhi-sanxuat.":"Lưu sổ sản xuất không được: "+e.message,"err");return false}
@@ -534,8 +583,59 @@ function drawSXTong(m){
   m.append(grp("Mẻ đang chạy",[run.length?el(`<div class="gridw"><table class="grid rep"><thead><tr><th>Mã mẻ</th><th>Phòng</th><th>Trạng thái</th><th>Cấy meo</th><th>Số ngày từ cấy meo</th><th>Đã thu (kg)</th></tr></thead><tbody>${run.map(r=>`<tr><td>${esc(r.ma)}</td><td>${esc(r.phong)}</td><td>${esc(r.trang_thai)}</td><td>${esc(vnd(r.ngay_cay_meo))}</td><td>${r.ngay_cay_meo?Math.floor((td0-Date.parse(r.ngay_cay_meo))/864e5):""}</td><td>${fmt(tongMe(r.ma))}</td></tr>`).join("")}</tbody></table></div>`):el(`<p class="intro">Chưa có mẻ nào đang chạy. Thêm mẻ ở mục “Mẻ trồng”.</p>`)]));
 }
 
+/* ---------- TÀI KHOẢN (chỉ chủ trang) ---------- */
+const ACCFILE="admin/tai_khoan.json";let ACC=null,accSha=null,accErr="",lastCred="";
+async function loadAcc(){
+  ACC=null;accSha=null;accErr="";
+  try{const f=await gh(`/repos/${OWNER}/${REPO}/contents/${ACCFILE}`);ACC=JSON.parse(b64ToUtf8(f.content));accSha=f.sha}
+  catch(e){if(e.status===404)ACC={users:[]};else accErr=e.message}
+  if(ACC&&!Array.isArray(ACC.users))ACC.users=[];
+}
+async function saveAcc(msg){
+  const body={message:msg+" – "+WHO.ten,content:utf8ToB64(JSON.stringify(ACC,null,1)+"\n")};if(accSha)body.sha=accSha;
+  const r=await gh(`/repos/${OWNER}/${REPO}/contents/${ACCFILE}`,{method:"PUT",body:JSON.stringify(body)});accSha=r.content.sha;
+}
+const genPw=()=>{const A="abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789";const r=crypto.getRandomValues(new Uint32Array(12));let s="";r.forEach((x,i)=>{s+=A[x%A.length];if(i===3||i===7)s+="-"});return s};
+const credText=(a,pw)=>`Trang quản trị Trại Nấm Song Nhi\nĐịa chỉ: https://songnhinatural.com/admin/\nTên đăng nhập: ${a.u}\nMật khẩu: ${pw}\nQuyền: ${ROLES[a.vai_tro]||a.vai_tro}`;
+function drawAcc(m){
+  if(accErr||!ACC){m.append(el(`<div class="warn">Không tải được danh sách tài khoản: ${esc(accErr||"lỗi không rõ")}. Bấm “Bỏ thay đổi” để thử lại.</div>`));return}
+  if(lastCred){const box=el(`<section class="grp"><h3>Gửi thông tin này cho người dùng</h3><div class="acct"></div><button class="btn sm pri">Sao chép</button> <small style="color:var(--mute)">Mật khẩu chỉ hiện lần này. Tài khoản dùng được sau khoảng 1–2 phút.</small></section>`);
+    box.querySelector(".acct").textContent=lastCred;box.querySelector("button").onclick=async()=>{try{await navigator.clipboard.writeText(lastCred);toast("Đã sao chép","ok")}catch(e){toast("Chị bôi đen đoạn chữ rồi sao chép giúp em","err")}};m.append(box)}
+  const rows=ACC.users.map((a,i)=>`<tr><td>${esc(a.ten)}</td><td>${esc(a.u)}</td><td>${esc(ROLES[a.vai_tro]||a.vai_tro)}</td><td>${esc(vnd(a.tao))}</td><td style="white-space:nowrap"><button class="btn sm" data-reset="${i}">Đặt lại mật khẩu</button> <button class="btn sm del" data-del="${i}">Xóa</button></td></tr>`).join("");
+  const tbl=el(`<section class="grp"><h3>Tài khoản đang có</h3>${ACC.users.length?`<div class="gridw"><table class="grid rep acc"><thead><tr><th>Họ tên</th><th>Tên đăng nhập</th><th>Quyền</th><th>Ngày tạo</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`:`<p class="intro">Chưa có tài khoản nào.</p>`}</section>`);
+  tbl.onclick=async e=>{const b=e.target.closest("button");if(!b)return;
+    if(b.dataset.del!==undefined){const a=ACC.users[+b.dataset.del];if(!confirm(`Xóa tài khoản "${a.u}"? Người này sẽ không đăng nhập bằng mật khẩu được nữa.`))return;
+      busy(true,"Đang xóa…");const bak=ACC.users.slice();ACC.users.splice(+b.dataset.del,1);try{await saveAcc("Xóa tài khoản "+a.u);lastCred="";toast("Đã xóa tài khoản","ok")}catch(er){ACC.users=bak;toast("Không xóa được: "+er.message,"err")}busy(false);drawMain()}
+    if(b.dataset.reset!==undefined){const a=ACC.users[+b.dataset.reset];if(!confirm(`Tạo mật khẩu mới cho "${a.u}"? Mật khẩu cũ sẽ không dùng được nữa.`))return;
+      busy(true,"Đang tạo mật khẩu mới…");const pw=genPw(),old={...a};try{Object.assign(a,await seal(TOKEN,pw,a.u));await saveAcc("Đặt lại mật khẩu "+a.u);lastCred=credText(a,pw);toast("Đã đặt lại mật khẩu","ok")}catch(er){Object.assign(a,old);toast("Không đặt lại được: "+er.message,"err")}busy(false);drawMain()}};
+  m.append(tbl);
+  const f=el(`<section class="grp"><h3>Tạo tài khoản mới</h3><div class="cols">
+    <div class="f"><label for="aTen">Họ tên</label><input id="aTen" type="text" placeholder="Ví dụ: Lê Hồ Thùy Linh"></div>
+    <div class="f"><label for="aU">Tên đăng nhập</label><input id="aU" type="text" autocapitalize="none" spellcheck="false" placeholder="vi du: linh"><small>Chữ thường không dấu, số, dấu chấm; 3–30 ký tự</small></div>
+    <div class="f"><label for="aR">Quyền</label><select id="aR">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join("")}</select></div>
+    <div class="f"><label for="aP">Mật khẩu</label><div class="row" style="margin:0"><input id="aP" type="text" spellcheck="false" autocomplete="off"><button class="btn sm" id="aGen">Tạo khác</button></div><small>Ít nhất 10 ký tự. Nên dùng mật khẩu tự tạo.</small></div>
+  </div><button class="btn pri" id="aAdd">Tạo tài khoản</button></section>`);
+  m.append(f);
+  const uIn=f.querySelector("#aU");f.querySelector("#aP").value=genPw();
+  f.querySelector("#aTen").oninput=e=>{if(!uIn.dataset.touched){const w=slug(e.target.value).split("-").filter(Boolean);uIn.value=(w.length?w[w.length-1]:"").slice(0,30)}};
+  uIn.oninput=()=>uIn.dataset.touched=1;
+  f.querySelector("#aGen").onclick=()=>f.querySelector("#aP").value=genPw();
+  f.querySelector("#aAdd").onclick=async()=>{
+    const ten=f.querySelector("#aTen").value.trim(),u=uIn.value.trim().toLowerCase(),pw=f.querySelector("#aP").value,vt=f.querySelector("#aR").value;
+    if(!ten)return toast("Nhập họ tên","err");
+    if(!/^[a-z0-9._]{3,30}$/.test(u))return toast("Tên đăng nhập chỉ gồm chữ thường không dấu, số, dấu chấm (3–30 ký tự)","err");
+    if(ACC.users.some(x=>x.u===u))return toast("Tên đăng nhập này đã có","err");
+    if(pw.length<10)return toast("Mật khẩu cần ít nhất 10 ký tự","err");
+    busy(true,"Đang tạo tài khoản…");
+    try{const a={u,ten,vai_tro:vt,tao:today(),...await seal(TOKEN,pw,u)};ACC.users.push(a);
+      try{await saveAcc("Tạo tài khoản "+u)}catch(er){ACC.users.pop();throw er}
+      lastCred=credText(a,pw);toast("Đã tạo tài khoản","ok")}
+    catch(er){toast("Không tạo được: "+er.message,"err")}
+    busy(false);drawMain();window.scrollTo(0,0)};
+  m.append(el(`<div class="warn"><b>Lưu ý:</b> mọi tài khoản dùng chung quyền của mã GitHub của chị, trang chỉ ẩn các mục theo quyền. Mỗi lần lưu đều ghi tên người sửa trong lịch sử GitHub. Khi mã GitHub hết hạn hoặc chị nghi lộ mật khẩu: tạo mã mới, xóa mã cũ, đăng nhập bằng mã mới rồi bấm “Đặt lại mật khẩu” cho từng người.</div>`));
+}
 /* ---------- start ---------- */
-(async()=>{const t=getStored();if(t){await tryLogin(t,!!localStorage.getItem("sn_admin_tok"),true)}else showLogin()})();
+(async()=>{const st=getStored();if(st&&st.t){await tryLogin(st.t,!!localStorage.getItem("sn_admin_tok"),true,st.who||OWNERWHO)}else showLogin()})();
 </script>
 </body>
 </html>
