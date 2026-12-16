@@ -619,7 +619,7 @@ function drawAcc(m){
     <div class="f"><label for="aTen">Họ tên</label><input id="aTen" type="text" placeholder="Ví dụ: Lê Hồ Thùy Linh"></div>
     <div class="f"><label for="aU">Tên đăng nhập</label><input id="aU" type="text" autocapitalize="none" spellcheck="false" placeholder="vi du: linh"><small>Chữ thường không dấu, số, dấu chấm; 3–30 ký tự</small></div>
     <div class="f"><label for="aR">Quyền</label><select id="aR">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join("")}</select></div>
-    <div class="f"><label for="aP">Mật khẩu</label><div class="row" style="margin:0"><input id="aP" type="text" spellcheck="false" autocomplete="off"><button class="btn sm" id="aGen">Tạo khác</button></div><small>Ít nhất 10 ký tự. Nên dùng mật khẩu tự tạo.</small></div>
+    <div class="f"><label for="aP">Mật khẩu</label><div class="row" style="margin:0"><input id="aP" type="text" spellcheck="false" autocomplete="off"><button class="btn sm" id="aGen">Tạo khác</button></div><small>Ít nhất 8 ký tự, nên có cả chữ hoa, chữ thường và số.</small></div>
   </div><button class="btn pri" id="aAdd">Tạo tài khoản</button></section>`);
   m.append(f);
   const uIn=f.querySelector("#aU");f.querySelector("#aP").value=genPw();
@@ -631,7 +631,7 @@ function drawAcc(m){
     if(!ten)return toast("Nhập họ tên","err");
     if(!/^[a-z0-9._]{3,30}$/.test(u))return toast("Tên đăng nhập chỉ gồm chữ thường không dấu, số, dấu chấm (3–30 ký tự)","err");
     if(ACC.users.some(x=>x.u===u))return toast("Tên đăng nhập này đã có","err");
-    if(pw.length<10)return toast("Mật khẩu cần ít nhất 10 ký tự","err");
+    if(pw.length<8)return toast("Mật khẩu cần ít nhất 8 ký tự","err");
     busy(true,"Đang tạo tài khoản…");
     try{const a={u,ten,vai_tro:vt,tao:today(),...await seal(TOKEN,pw,u)};ACC.users.push(a);
       try{await saveAcc("Tạo tài khoản "+u)}catch(er){ACC.users.pop();throw er}
