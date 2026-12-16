@@ -28,7 +28,8 @@ h1,h2,h3{line-height:1.25;margin:0 0 .5em}
 .top .btn.gold{background:var(--gold);border-color:var(--gold);color:#1b1500}
 #dirty{font-size:14px;color:#f3e2b0}
 .lay{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0;min-height:calc(100vh - 62px)}
-@media(max-width:820px){.lay{grid-template-columns:minmax(0,1fr);align-content:start}.side{position:static!important;display:flex;overflow-x:auto;gap:6px;padding:10px!important;border-right:0!important;border-bottom:1px solid var(--line)}.side button{flex:none;white-space:nowrap}}
+.sidesel{display:none}
+@media(max-width:820px){.lay{grid-template-columns:minmax(0,1fr);align-content:start}.side{padding:10px 12px!important;border-right:0!important;border-bottom:1px solid var(--line)}.side>button,.side>.sidehd{display:none!important}.sidesel{display:flex;align-items:center;gap:10px;font-weight:700}.sidesel select{flex:1;font-weight:700;border:2px solid var(--gold);background:var(--goldsoft)}}
 @media(max-width:820px){.top{position:static}.top b{width:100%}.side{position:sticky!important;top:0!important;z-index:15}#saveBtn{position:fixed;right:12px;bottom:12px;z-index:30;min-height:48px;box-shadow:0 6px 18px #0004}}
 .side{background:#fff;border-right:1px solid var(--line);padding:14px;position:sticky;top:62px;align-self:start;height:max-content}
 .side button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px;border-radius:10px;font-weight:600;cursor:pointer}
@@ -443,7 +444,10 @@ function list(arr,f,open){
 function grp(title,nodes){const g=el(`<section class="grp"><h3>${esc(title)}</h3></section>`);nodes.forEach(n=>g.append(n));return g}
 
 /* ---------- views ---------- */
-function drawSide(){const H={van_ban:"Website",sx_tong:"Sản xuất (riêng tư)",tai_khoan:"Hệ thống"};$("#side").innerHTML=SECTIONS.filter(x=>allowed(x[0])).map(([k,l])=>(H[k]?`<div class="sidehd">${H[k]}</div>`:"")+`<button data-k="${k}" aria-current="${k===tab}">${esc(l)}</button>`).join("")}
+function drawSide(){const H={van_ban:"Website",sx_tong:"Sản xuất (riêng tư)",tai_khoan:"Hệ thống"};const A=SECTIONS.filter(x=>allowed(x[0]));
+  let og="";const opts=A.map(([k,l])=>{let h="";if(H[k]){h=(og?"</optgroup>":"")+`<optgroup label="${H[k]}">`;og=1}return h+`<option value="${k}"${k===tab?" selected":""}>${esc(l)}</option>`}).join("")+(og?"</optgroup>":"");
+  $("#side").innerHTML=`<label class="sidesel"><span>Chọn mục:</span><select id="sideSel" aria-label="Chọn mục quản trị">${opts}</select></label>`+SECTIONS.filter(x=>allowed(x[0])).map(([k,l])=>(H[k]?`<div class="sidehd">${H[k]}</div>`:"")+`<button data-k="${k}" aria-current="${k===tab}">${esc(l)}</button>`).join("")}
+$("#side").onchange=e=>{if(e.target.id!=="sideSel")return;tab=e.target.value;drawSide();drawMain();window.scrollTo(0,0)};
 $("#side").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;tab=b.dataset.k;drawSide();drawMain();window.scrollTo(0,0)};
 function drawMain(){
   const m=$("#main");m.innerHTML=`<h2>${esc(SECTIONS.find(s=>s[0]===tab)[1])}</h2><p class="intro">${esc(INTRO[tab]||"")}</p>`;
