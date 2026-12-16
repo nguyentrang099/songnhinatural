@@ -68,7 +68,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-col
 .chk{display:flex;gap:8px;align-items:center;font-weight:700}
 .chk input{width:20px;height:20px}
 .toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;z-index:90;max-width:92vw;display:none;box-shadow:0 8px 24px #0003}
-.toast.on{display:block}.toast.err{background:var(--red)}.toast.ok{background:var(--ok)}
+.toast.on{display:block}.toast.t-err{background:var(--red);color:#fff;font-weight:700;cursor:pointer}.toast.t-ok{background:var(--ok);color:#fff}
+.toast.t-err::after{content:"  ✕";opacity:.8}
 .login{max-width:520px;margin:6vh auto;background:#fff;border-radius:20px;padding:28px;border:1px solid var(--line)}
 .login img{height:64px}
 .login ol{padding-left:20px;color:var(--mute);font-size:15px}
@@ -170,7 +171,8 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let TOKEN="",D=null,dataSha="",IMGS=[],pending={},dirty=false,tab="van_ban";
 
-function toast(m,k=""){const t=$("#toast");t.textContent=m;t.className="toast on "+k;clearTimeout(t._h);t._h=setTimeout(()=>t.className="toast",k==="err"?7000:3500)}
+function toast(m,k=""){const t=$("#toast");t.textContent=m;t.className="toast on "+(k?"t-"+k:"");t.setAttribute("role",k==="err"?"alert":"status");clearTimeout(t._h);t._h=setTimeout(()=>t.className="toast",k==="err"?10000:3500)}
+$("#toast").onclick=()=>$("#toast").className="toast";
 function busy(on,t){$("#busy").classList.toggle("on",on);if(t)$("#busyT").textContent=t}
 let webDirty=false,sxDirty=false;
 function refreshDirty(){dirty=webDirty||sxDirty;$("#dirty").textContent=dirty?"● Có thay đổi chưa lưu":""}
