@@ -1,0 +1,14 @@
+{
+ "users": [
+  {
+   "u": "linh",
+   "ten": "Lê Hồ Thuỳ Linh",
+   "vai_tro": "quan_ly",
+   "tao": "2026-12-16",
+   "salt": "5X0uyPlASu2ZRSNjr3iK3g==",
+   "iv": "pbZ64ekdEOYGDH88",
+   "iter": 600000,
+   "ct": "MLm6hThiyca+RIO0AV4kmQUrSd97eouJlBybrHjOjVH3vOQxJfYqD6SqZvhDnVd5KkOGEkIs6vQpKzrAsA31jErTztnFaWDMlAPVgmhzoM5piWSV58sJ4ll1u2Gtc3SDk31S0IUI+2VQHaHmzA=="
+  }
+ ]
+}
