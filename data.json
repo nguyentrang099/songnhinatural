@@ -399,10 +399,6 @@
    "chu_thich": "Nấm búp đang lên đều"
   },
   {
-   "anh": "img/pile.jpg",
-   "chu_thich": "Nấm vừa thu hái"
-  },
-  {
    "anh": "img/bags2.jpg",
    "chu_thich": "Nấm đóng túi lưới có nhãn trại"
   },
@@ -417,10 +413,6 @@
   {
    "anh": "img/fb_luong.jpg",
    "chu_thich": "Cụm nấm rơm mọc trên luống"
-  },
-  {
-   "anh": "img/fb_luong2.jpg",
-   "chu_thich": "Nấm rơm lên chùm trên rơm"
   },
   {
    "anh": "img/fb_thuhai.jpg",
@@ -441,18 +433,6 @@
   {
    "anh": "img/fb_mau.jpg",
    "chu_thich": "Nấm rơm để ráo trước khi đóng gói"
-  },
-  {
-   "anh": "img/fb_can.jpg",
-   "chu_thich": "Cân nấm cho khách"
-  },
-  {
-   "anh": "img/fb_ro.jpg",
-   "chu_thich": "Nấm rơm tươi bán lẻ"
-  },
-  {
-   "anh": "img/fb_canh.jpg",
-   "chu_thich": "Canh nấm rơm nấu tại nhà"
   }
  ],
  "qua_tang": [
