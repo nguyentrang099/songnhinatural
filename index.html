@@ -451,7 +451,7 @@ const cover=p=>p.anh&&p.anh.length?pic(p.anh[0],p.ten)+(p.ghi_chu_anh?`<span cla
 async function load(){
  let pv=null;if(/[?&]xem-truoc/.test(location.search)){try{pv=JSON.parse(localStorage.getItem("sn_preview")||"null")}catch(e){}}
  if(pv){D=pv;document.body.insertAdjacentHTML("afterbegin",'<div style="position:sticky;top:0;z-index:60;background:#c9a24a;color:#1b1500;text-align:center;font-weight:700;padding:6px">Bản xem trước, chưa lưu lên web</div>')}
- else try{const r=await fetch("data.json",{cache:"no-cache"});if(!r.ok)throw 0;D=await r.json()}
+ else try{const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;D=await r.json()}
  catch(e){$("#plist").innerHTML=`<div class="state" style="grid-column:1/-1">Chưa tải được danh sách sản phẩm. <button class="btn ghost" id="retry">Thử lại</button></div>`;$("#retry").onclick=load;return}
  P=D.san_pham||[];ST=D.trang_thai||{};
  const c=D.lien_he||{};
