@@ -8,7 +8,7 @@
   "docdao_tieu_de": "Nét độc đáo",
   "strip_nhan": "Được giới thiệu trên",
   "sp_tieu_de": "Sản phẩm",
-  "sp_mo_ta": "Chọn sản phẩm và thêm vào giỏ. Trại xác nhận đơn, giá và phí giao qua Zalo.",
+  "sp_mo_ta": "Chọn sản phẩm rồi nhắn Zalo hoặc gọi cho trại. Trại xác nhận đơn, giá và phí giao qua Zalo.",
   "qt_nho": "Quà quê Đồng Tháp",
   "qt_tieu_de": "Món quà từ trang trại",
   "qt_mo_ta": "Gợi ý quà biếu từ sản phẩm của trại. Hỏi gói quà và số lượng qua Zalo.",
@@ -104,15 +104,15 @@
   "cach_dat_hang": [
    {
     "tieu_de": "Chọn sản phẩm",
-    "mo_ta": "Chọn quy cách, số lượng, bấm Thêm vào giỏ."
+    "mo_ta": "Chọn quy cách và số lượng muốn mua."
    },
    {
-    "tieu_de": "Điền thông tin",
+    "tieu_de": "Nhắn Zalo cho trại",
+    "mo_ta": "Bấm Nhắn Zalo đặt hàng: thông tin sản phẩm được sao chép sẵn để dán vào Zalo."
+   },
+   {
+    "tieu_de": "Gửi thông tin nhận hàng",
     "mo_ta": "Họ tên, số điện thoại, địa chỉ nhận hàng."
-   },
-   {
-    "tieu_de": "Gửi đơn qua Zalo",
-    "mo_ta": "Đơn có mã riêng, được sao chép sẵn để dán vào Zalo."
    },
    {
     "tieu_de": "Trại xác nhận",
